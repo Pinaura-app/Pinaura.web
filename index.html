@@ -188,32 +188,23 @@
 
     .button:hover { border-color: var(--border-2); background: var(--surface-2); }
 
-    .store-badge {
-      gap: 10px;
-      background: #05070A;
-      border-color: #05070A;
-      color: #FFFFFF;
-      padding: 0 17px;
-      box-shadow: 0 14px 32px rgba(20, 26, 33, .20);
+    .official-store-badge {
+      display: inline-flex;
+      line-height: 0;
+      border-radius: 8px;
     }
 
-    .store-badge:hover {
-      background: #18202A;
-      border-color: #18202A;
+    .official-store-badge img {
+      display: block;
+      width: 200px;
+      max-width: 100%;
+      height: auto;
     }
 
-    .store-icon {
-      width: 18px;
-      height: 18px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2px;
+    .official-store-badge:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 4px;
     }
-
-    .store-icon i:nth-child(1) { background: #F25022; }
-    .store-icon i:nth-child(2) { background: #7FBA00; }
-    .store-icon i:nth-child(3) { background: #00A4EF; }
-    .store-icon i:nth-child(4) { background: #FFB900; }
 
 
     .hero-card {
@@ -1581,6 +1572,21 @@
       flex-wrap: wrap;
     }
 
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
     @media (max-width: 980px) {
       .hero,
       .media-grid,
@@ -1872,9 +1878,8 @@
         <h1 data-i18n="heroTitle">Pin important screenshots. Keep context visible.</h1>
         <p class="hero-copy" data-i18n="heroCopy">Pinaura helps you capture, annotate, and pin visual context to your screen for quick reference, so you do not have to keep switching windows. Recording makes it quick to explain work and help teammates.</p>
         <div class="actions">
-          <a class="button store-badge" data-store-link href="https://apps.microsoft.com/detail/9MWC18HXHGCZ?hl=en-ca&amp;gl=CA&amp;ocid=pdpshare" aria-label="Get Pinaura from Microsoft Store">
-            <span class="store-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <span data-i18n="storeCta">Get it from Microsoft Store</span>
+          <a class="official-store-badge" data-store-link href="https://get.microsoft.com/installer/download/9mwc18hxhgcz?referrer=appbadge&amp;cid=C1" target="_self" aria-label="Get Pinaura from Microsoft Store">
+            <img data-store-badge src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft Store">
           </a>
           <a class="button" href="#workflow-demo" data-i18n="watchDemo">Watch the workflow</a>
         </div>
@@ -1898,7 +1903,7 @@
         <p data-i18n="workflowCopy">Capture the information you need, pin it beside your work, and use it without switching back and forth between windows.</p>
       </div>
       <div class="workflow-video-shell">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/pinaura-hero-demo-poster.jpg" aria-label="Pinaura workflow showing loan terms captured and pinned beside a debt schedule">
+        <video autoplay muted loop playsinline controls controlslist="nodownload noremoteplayback" disablepictureinpicture preload="metadata" poster="assets/pinaura-hero-demo-poster.jpg" aria-label="Pinaura workflow showing loan terms captured and pinned beside a debt schedule">
           <source src="assets/pinaura-hero-demo.mp4" type="video/mp4">
         </video>
       </div>
@@ -2051,7 +2056,7 @@
         <p data-i18n="privacyCopy1">Screenshots, OCR text, thumbnails, and metadata stay on your computer so the library can search and display captures.</p>
         <p data-i18n="privacyCopy2">Content leaves your computer only when you choose to copy, export, open, or share it with another app or service.</p>
         <div class="actions">
-          <a class="button" href="https://pinaura.app/privacy" data-i18n="privacyLink">Privacy policy</a>
+          <a class="button" href="privacy.html" data-i18n="privacyLink">Privacy policy</a>
         </div>
       </article>
     </section>
@@ -2064,7 +2069,7 @@
       <div class="faq-list">
         <details>
           <summary data-i18n="faqDifferentQ">How is Pinaura different from other screenshot tools?</summary>
-          <p data-i18n="faqDifferentA">Most screenshot tools save or copy an image and leave you to find it again. Pinaura pins new screenshots above your other windows by default, turning each capture into an immediate visual reference you can annotate, search, and save for later.</p>
+          <p data-i18n="faqDifferentA">Most screenshot tools make you juggle windows or open a clunky editor just to mark something up before sharing it. Pinaura puts each new screenshot in a lightweight floating window above your work, so you can annotate, compare, copy, or share it immediately without losing context.</p>
         </details>
         <details>
           <summary data-i18n="faqPrivacyQ">Do my screenshots leave my computer?</summary>
@@ -2072,11 +2077,11 @@
         </details>
         <details>
           <summary data-i18n="faqCaptureQ">What can I capture with Pinaura?</summary>
-          <p data-i18n="faqCaptureA">Capture a region, window, full screen, scrolling window, or full web page. You can also record a region, window, or screen with optional microphone audio and a camera bubble.</p>
+          <p data-i18n="faqCaptureA">Take a screenshot or record a region, window, or your full screen. You can also capture scrolling windows and full web pages, and add microphone audio or a camera bubble to recordings.</p>
         </details>
         <details>
-          <summary data-i18n="faqPurchaseQ">Is Pinaura a subscription?</summary>
-          <p data-i18n="faqPurchaseA">No. Pinaura is a one-time purchase through Microsoft Store. Buy it once and keep it.</p>
+          <summary data-i18n="faqPurchaseQ">How is Pinaura licensed?</summary>
+          <p data-i18n="faqPurchaseA">Individuals can buy Pinaura once through Microsoft Store with no subscription. Organizations that need managed deployment, volume licensing, or enterprise support can contact us at info@pinaura.app.</p>
         </details>
       </div>
     </section>
@@ -2093,9 +2098,8 @@
           <h3 data-i18n="individualTitle">For individuals</h3>
           <p data-i18n="individualCopy">Install Pinaura from Microsoft Store for a simple, Store-managed setup on your Windows PC.</p>
           <div class="actions">
-            <a class="button store-badge" data-store-link href="https://apps.microsoft.com/detail/9MWC18HXHGCZ?hl=en-ca&amp;gl=CA&amp;ocid=pdpshare">
-              <span class="store-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span data-i18n="storeCta">Get it from Microsoft Store</span>
+            <a class="official-store-badge" data-store-link href="https://get.microsoft.com/installer/download/9mwc18hxhgcz?referrer=appbadge&amp;cid=C1" target="_self" aria-label="Get Pinaura from Microsoft Store">
+              <img data-store-badge src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft Store">
             </a>
           </div>
         </article>
@@ -2113,8 +2117,12 @@
 
   <footer class="footer">
     <div class="wrap">
-      <span>&copy; 2026 Pinaura. All rights reserved.</span>
-      <a href="mailto:info@pinaura.app">info@pinaura.app</a>
+      <span data-i18n="copyright">&copy; 2026 Pinaura. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
+        <a href="support.html" data-i18n="navSupport">Support</a>
+        <a href="mailto:info@pinaura.app">info@pinaura.app</a>
+      </div>
     </div>
   </footer>
 
@@ -2122,11 +2130,12 @@
     const copy = {
       en: {
         pageTitle: "Pinaura - The most practical capture tool.",
-        navPin: "Pin", navFeatures: "Features", navPrivacy: "Privacy", navFaq: "FAQ", navPricing: "Pricing",
+        navPin: "Pin", navFeatures: "Features", navPrivacy: "Privacy", navSupport: "Support", navFaq: "FAQ", navPricing: "Pricing",
+        copyright: "© 2026 Pinaura. All rights reserved.",
         eyebrow: "Local-only Windows capture workflow",
         heroTitle: "Pin important screenshots. Keep context visible.",
         heroCopy: "Pinaura helps you capture, annotate, and pin visual context to your screen for quick reference, so you do not have to keep switching windows. Recording makes it quick to explain work and help teammates.",
-        storeCta: "Get it from Microsoft Store", desktopLabel: "Desktop", watchDemo: "Watch the workflow", workflowKicker: "Pinaura in action", workflowTitle: "Capture the detail. Keep working.", workflowCopy: "Capture the information you need, pin it beside your work, and use it without switching back and forth between windows.",
+        desktopLabel: "Desktop", watchDemo: "Watch the workflow", workflowKicker: "Pinaura in action", workflowTitle: "Capture the detail. Keep working.", workflowCopy: "Capture the information you need, pin it beside your work, and use it without switching back and forth between windows.",
         sidePinned: "Pinned", sideRecent: "Recent", sideLibrary: "Library",
         toolPin: "Pin", toolAnnotate: "Annotate", toolOcr: "OCR", toolShare: "Share", pinBadge: "Pinned context",
         pinTitle: "The screenshot stays where the work is.",
@@ -2151,10 +2160,10 @@
         customTitle: "Customize the capture workflow.", customCopy: "Tune shortcuts, capture behavior, toolbar preferences, language, appearance, and storage so Pinaura fits the way you work.", recordingKicker: "Record", recordingTitle: "Record with context", recordingCopy: "Capture a region, a window, or a screen with the recording HUD, cursor focus, an optional camera bubble, and annotation tools right underneath. Perfect for explaining something quickly.", annotationKicker: "Annotate", annotationExplorerTitle: "Explore the tools that sit right below your pinned screenshot:", swipeExplore: "Swipe to explore",
         annotationStyleTitle: "Adjust color and size quickly.", annotationStyleCopy: "Change annotation color, stroke size, text size, and tool style directly from the toolbar while you work.",
         faqTitle: "Frequently asked questions.", faqIntro: "A few useful things to know before making Pinaura part of your workflow.",
-        faqDifferentQ: "How is Pinaura different from other screenshot tools?", faqDifferentA: "Most screenshot tools save or copy an image and leave you to find it again. Pinaura pins new screenshots above your other windows by default, turning each capture into an immediate visual reference you can annotate, search, and save for later.",
+        faqDifferentQ: "How is Pinaura different from other screenshot tools?", faqDifferentA: "Most screenshot tools make you juggle windows or open a clunky editor just to mark something up before sharing it. Pinaura puts each new screenshot in a lightweight floating window above your work, so you can annotate, compare, copy, or share it immediately without losing context.",
         faqPrivacyQ: "Do my screenshots leave my computer?", faqPrivacyA: "No. Screenshots, recordings, OCR text, thumbnails, and metadata stay on your computer unless you explicitly choose to copy, export, open, or share them.",
-        faqCaptureQ: "What can I capture with Pinaura?", faqCaptureA: "Capture a region, window, full screen, scrolling window, or full web page. You can also record a region, window, or screen with optional microphone audio and a camera bubble.",
-        faqPurchaseQ: "Is Pinaura a subscription?", faqPurchaseA: "No. Pinaura is a one-time purchase through Microsoft Store. Buy it once and keep it.",
+        faqCaptureQ: "What can I capture with Pinaura?", faqCaptureA: "Take a screenshot or record a region, window, or your full screen. You can also capture scrolling windows and full web pages, and add microphone audio or a camera bubble to recordings.",
+        faqPurchaseQ: "How is Pinaura licensed?", faqPurchaseA: "Individuals can buy Pinaura once through Microsoft Store with no subscription. Organizations that need managed deployment, volume licensing, or enterprise support can contact us at info@pinaura.app.",
         finalTitle: "Stop switching tabs. Make the switch.",
         finalCopy: "Buy once. Keep forever.",
         individualTitle: "For individuals", individualCopy: "Install Pinaura from Microsoft Store for a simple, Store-managed setup on your Windows PC.",
@@ -2162,11 +2171,12 @@
       },
       fr: {
         pageTitle: "Pinaura - L'outil de capture le plus pratique",
-        navPin: "Épingler", navFeatures: "Fonctions", navPrivacy: "Confidentialité", navFaq: "FAQ", navPricing: "Prix",
+        navPin: "Épingler", navFeatures: "Fonctions", navPrivacy: "Confidentialité", navSupport: "Soutien", navFaq: "FAQ", navPricing: "Prix",
+        copyright: "© 2026 Pinaura. Tous droits réservés.",
         eyebrow: "Flux de capture local pour Windows",
         heroTitle: "Épinglez votre écran. Gardez le contexte visible",
         heroCopy: "Pinaura vous aide à capturer, annoter et épingler le contexte visuel à l'écran pour le garder sous les yeux, sans changer de fenêtre sans arrêt. L'enregistrement facilite les explications et l'aide aux coéquipiers.",
-        storeCta: "Obtenir dans le Microsoft Store", desktopLabel: "Bureau", watchDemo: "Voir le flux de travail", workflowKicker: "Pinaura en action", workflowTitle: "Capturez le détail. Continuez votre travail.", workflowCopy: "Capturez l'information utile, épinglez-la près de votre travail et utilisez-la sans passer constamment d'une fenêtre à l'autre.",
+        desktopLabel: "Bureau", watchDemo: "Voir le flux de travail", workflowKicker: "Pinaura en action", workflowTitle: "Capturez le détail. Continuez votre travail.", workflowCopy: "Capturez l'information utile, épinglez-la près de votre travail et utilisez-la sans passer constamment d'une fenêtre à l'autre.",
         sidePinned: "Épinglées", sideRecent: "Récentes", sideLibrary: "Bibliothèque",
         toolPin: "Épingler", toolAnnotate: "Annoter", toolOcr: "OCR", toolShare: "Partager", pinBadge: "Contexte épinglé",
         pinTitle: "La capture reste là où le travail se fait.",
@@ -2191,10 +2201,10 @@
         customTitle: "Personnalisez le flux de capture.", customCopy: "Ajustez raccourcis, comportement de capture, barre d'outils, langue, apparence et stockage pour adapter Pinaura à votre façon de travailler.", recordingKicker: "Enregistrer", recordingTitle: "Enregistrez avec le contexte", recordingCopy: "Capturez une région, une fenêtre ou un écran avec l'indicateur d'enregistrement, le curseur mis en évidence, la bulle caméra optionnelle et les outils d'annotation juste en dessous. Parfait pour expliquer quelque chose rapidement.", annotationKicker: "Annoter", annotationExplorerTitle: "Explorez les outils placés juste sous votre capture épinglée :", swipeExplore: "Balayez pour explorer",
         annotationStyleTitle: "Ajustez vite la couleur et la taille.", annotationStyleCopy: "Changez la couleur, l'épaisseur du trait, la taille du texte et le style des outils directement depuis la barre pendant que vous travaillez.",
         faqTitle: "Questions fréquentes.", faqIntro: "Quelques réponses utiles avant d'intégrer Pinaura à votre façon de travailler.",
-        faqDifferentQ: "Qu'est-ce qui distingue Pinaura des autres outils de capture d'écran ?", faqDifferentA: "La plupart des outils enregistrent ou copient une image, puis vous laissent la retrouver plus tard. Pinaura épingle les nouvelles captures au-dessus de vos autres fenêtres par défaut. Chaque capture devient ainsi une référence visuelle immédiate que vous pouvez annoter, rechercher et conserver.",
+        faqDifferentQ: "Qu'est-ce qui distingue Pinaura des autres outils de capture d'écran ?", faqDifferentA: "La plupart des outils de capture vous obligent à jongler entre plusieurs fenêtres ou à ouvrir un éditeur lourd simplement pour annoter une image avant de la partager. Pinaura affiche chaque nouvelle capture dans une fenêtre flottante légère au-dessus de votre travail : vous pouvez l'annoter, la comparer, la copier ou la partager immédiatement, sans perdre le fil.",
         faqPrivacyQ: "Mes captures quittent-elles mon ordinateur ?", faqPrivacyA: "Non. Les captures, enregistrements, textes OCR, miniatures et métadonnées restent sur votre ordinateur, sauf si vous choisissez explicitement de les copier, de les exporter, de les ouvrir ou de les partager.",
-        faqCaptureQ: "Que puis-je capturer avec Pinaura ?", faqCaptureA: "Capturez une région, une fenêtre, le plein écran, une fenêtre défilante ou une page Web complète. Vous pouvez également enregistrer une région, une fenêtre ou un écran avec le microphone et une bulle caméra optionnels.",
-        faqPurchaseQ: "Pinaura nécessite-t-il un abonnement ?", faqPurchaseA: "Non. Pinaura s'achète une seule fois dans le Microsoft Store. Achetez-le une fois et gardez-le.",
+        faqCaptureQ: "Que puis-je capturer avec Pinaura ?", faqCaptureA: "Faites une capture d'écran ou enregistrez une région, une fenêtre ou tout votre écran. Vous pouvez aussi capturer les fenêtres défilantes et les pages Web complètes, puis ajouter le son du microphone ou une bulle caméra à vos enregistrements.",
+        faqPurchaseQ: "Comment fonctionne la licence de Pinaura ?", faqPurchaseA: "Les particuliers peuvent acheter Pinaura une seule fois dans le Microsoft Store, sans abonnement. Les organisations qui ont besoin d'un déploiement géré, de licences en volume ou d'un soutien aux entreprises peuvent nous écrire à info@pinaura.app.",
         finalTitle: "Ne changez plus d'onglet. Passez à Pinaura.",
         finalCopy: "Achetez une fois. Gardez Pinaura pour toujours.",
         individualTitle: "Pour les particuliers", individualCopy: "Installez Pinaura depuis Microsoft Store pour une installation simple et gérée par le Store sur votre PC Windows.",
@@ -2278,12 +2288,19 @@
       currentLang = lang;
       document.documentElement.lang = lang;
       document.title = copy[lang].pageTitle;
-      const storeLocale = lang === "fr" ? "fr-ca" : "en-ca";
       document.querySelectorAll("[data-store-link]").forEach((link) => {
-        link.href = `https://apps.microsoft.com/detail/9MWC18HXHGCZ?hl=${storeLocale}&gl=CA&ocid=pdpshare`;
+        link.href = "https://get.microsoft.com/installer/download/9mwc18hxhgcz?referrer=appbadge&cid=C1";
         link.setAttribute("aria-label", lang === "fr"
           ? "Obtenir Pinaura dans le Microsoft Store"
           : "Get Pinaura from Microsoft Store");
+      });
+      document.querySelectorAll("[data-store-badge]").forEach((image) => {
+        image.src = lang === "fr"
+          ? "https://get.microsoft.com/images/fr%20dark.svg"
+          : "https://get.microsoft.com/images/en-us%20dark.svg";
+        image.alt = lang === "fr"
+          ? "Obtenir dans le Microsoft Store"
+          : "Get it from Microsoft Store";
       });
       document.querySelectorAll("[data-i18n]").forEach((node) => {
         const key = node.getAttribute("data-i18n");

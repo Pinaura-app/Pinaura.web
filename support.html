@@ -1,1 +1,344 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pinaura Support</title><link rel="canonical" href="https://pinaura.app/support"><style>body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#101418;color:#EEF4FA;line-height:1.6}main{max-width:860px;margin:0 auto;padding:48px 24px 72px}a{color:#75A8FF}h1{font-size:42px;line-height:1.05}h2{margin-top:34px}.back{display:inline-block;margin-bottom:24px;color:#A6B2C0}.card{border:1px solid #303B47;border-radius:10px;background:#171D23;padding:18px 20px;margin:16px 0}li{margin:8px 0}</style></head><body><main><a class="back" href="/">Pinaura</a><h1>Support</h1><p>For help with Pinaura, include your Windows version, Pinaura version, capture mode, and whether OCR, recording, or library indexing was involved.</p><div class="card"><h2>Before contacting support</h2><ul><li>Restart Pinaura from the tray menu.</li><li>Confirm you are using the latest Microsoft Store version.</li><li>Open Settings > Performance and copy the diagnostic summary.</li><li>For OCR issues, confirm Windows has at least one OCR language installed.</li></ul></div><h2>Local logs</h2><p>In Pinaura, open Settings > Performance to open the data folder, logs folder, or copy diagnostics.</p><h2>Store purchases</h2><p>Microsoft Store manages Store installs, updates, purchases, and refunds.</p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinaura Support</title>
+  <meta name="description" content="Get help with Pinaura, collect diagnostics, and find answers for screenshots, recording, OCR, and Microsoft Store installs.">
+  <link rel="canonical" href="https://pinaura.app/support">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/pinaura-favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1116;
+      --surface: #151b22;
+      --surface-strong: #1a222b;
+      --text: #f3f7fb;
+      --muted: #aab6c4;
+      --border: #2b3744;
+      --blue: #4388ff;
+      --blue-soft: rgba(67, 136, 255, .14);
+      --shadow: 0 24px 60px rgba(0, 0, 0, .28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% -8%, rgba(38, 102, 214, .22), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: #8bb6ff; }
+    a:hover { color: #b9d2ff; }
+    a:focus-visible { outline: 3px solid #8bb6ff; outline-offset: 4px; }
+
+    .site-header {
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(13, 17, 22, .82);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav, main, .footer-inner { width: min(100% - 40px, 980px); margin-inline: auto; }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 21px;
+      font-weight: 720;
+      letter-spacing: -.02em;
+    }
+    .brand img { width: 34px; height: 34px; object-fit: contain; }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .lang { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+    .lang button { border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font: 750 12px/1 "Segoe UI", Inter, Arial, sans-serif; padding: 7px 9px; }
+    .lang button.active { background: var(--blue-soft); color: #8bb6ff; }
+    .lang button:focus-visible { outline: 2px solid #8bb6ff; outline-offset: 2px; }
+
+    main { padding: 80px 0 88px; }
+    .hero { max-width: 780px; margin-bottom: 48px; }
+    .eyebrow {
+      display: inline-flex;
+      padding: 6px 10px;
+      border: 1px solid rgba(105, 157, 255, .28);
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #a9c8ff;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 16px 0 18px; font-size: clamp(44px, 8vw, 72px); line-height: .98; letter-spacing: -.045em; }
+    h2 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+    p { margin: 0; color: var(--muted); }
+    .hero > p { font-size: 19px; max-width: 700px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 17px;
+      border: 1px solid var(--blue);
+      border-radius: 9px;
+      background: var(--blue);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .button:hover { color: white; background: #5a97ff; }
+    .button.secondary { border-color: var(--border); background: var(--surface); color: var(--text); }
+    .button.secondary:hover { background: var(--surface-strong); }
+
+    .primary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(27, 35, 44, .98), rgba(20, 26, 33, .98));
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .card ol, .card ul { margin: 18px 0 0; padding-left: 21px; color: var(--muted); }
+    .card li { margin: 10px 0; padding-left: 4px; }
+    .card strong { color: var(--text); }
+    .section { margin-top: 54px; }
+    .section-heading { max-width: 680px; margin-bottom: 20px; }
+    .help-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .help-item { border: 1px solid var(--border); border-radius: 13px; background: var(--surface); padding: 21px; }
+    .help-item p { font-size: 15px; }
+    .contact-card {
+      margin-top: 54px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      border: 1px solid rgba(93, 148, 255, .34);
+      border-radius: 16px;
+      background: linear-gradient(120deg, rgba(50, 111, 224, .18), rgba(21, 27, 34, .96));
+      padding: 27px;
+    }
+
+    footer { border-top: 1px solid rgba(255, 255, 255, .08); }
+    .footer-inner { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 14px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .nav, main, .footer-inner { width: min(100% - 28px, 980px); }
+      .nav-links { display: none; }
+      main { padding-top: 56px; }
+      .primary-grid, .help-grid { grid-template-columns: 1fr; }
+      .contact-card, .footer-inner { align-items: flex-start; flex-direction: column; }
+      .contact-card .button { width: 100%; }
+      .footer-inner { justify-content: center; padding: 24px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation" data-i18n-aria="navAria">
+      <a class="brand" href="index.html" aria-label="Pinaura home" data-i18n-aria="homeAria">
+        <img src="assets/pinaura-favicon-192x192.png" alt="">
+        <span>Pinaura</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="index.html" data-i18n="navHome">Home</a>
+          <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
+          <a href="support.html" aria-current="page" data-i18n="navSupport">Support</a>
+        </div>
+        <div class="lang" aria-label="Language" data-i18n-aria="languageAria">
+          <button type="button" class="active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow" data-i18n="eyebrow">Help center</span>
+      <h1 data-i18n="heroTitle">How can we help?</h1>
+      <p data-i18n="heroCopy">Find quick troubleshooting steps, collect useful diagnostics, or contact us when Pinaura is not behaving as expected.</p>
+      <div class="hero-actions">
+        <a class="button" data-support-mail href="mailto:support@pinaura.app?subject=Pinaura%20support%20request" data-i18n="contactButton">Contact support</a>
+        <a class="button secondary" href="#diagnostics" data-i18n="diagnosticsButton">Collect diagnostics</a>
+      </div>
+    </section>
+
+    <section class="primary-grid" aria-label="Support essentials" data-i18n-aria="essentialsAria">
+      <article class="card">
+        <h2 data-i18n="tryTitle">Try these first</h2>
+        <ol>
+          <li data-i18n="tryItem1">Quit and reopen Pinaura from the system tray.</li>
+          <li data-i18n="tryItem2">Check Microsoft Store for the latest Pinaura update.</li>
+          <li data-i18n="tryItem3">Repeat the action and note which screenshot or recording mode you used.</li>
+          <li data-i18n="tryItem4">For OCR issues, confirm that Windows has an OCR language installed.</li>
+        </ol>
+      </article>
+
+      <article class="card" id="diagnostics">
+        <h2 data-i18n="reportTitle">Send a useful report</h2>
+        <p><span data-i18n="reportPrefix">In Pinaura, open</span> <strong data-i18n="reportPath">Settings &gt; Performance &gt; Diagnostics &amp; logs</strong><span data-i18n="reportSuffix">, then copy the diagnostic summary.</span></p>
+        <ul>
+          <li data-i18n="reportItem1">Your Windows and Pinaura versions</li>
+          <li data-i18n="reportItem2">The capture or recording mode involved</li>
+          <li data-i18n="reportItem3">What you expected and what happened instead</li>
+          <li data-i18n="reportItem4">The copied diagnostic summary and relevant log details</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2 data-i18n="commonTitle">Common areas</h2>
+        <p data-i18n="commonCopy">A few details that help narrow down the cause quickly.</p>
+      </div>
+      <div class="help-grid">
+        <article class="help-item">
+          <h3 data-i18n="screenshotsTitle">Screenshots and recording</h3>
+          <p data-i18n="screenshotsCopy">Tell us whether the issue affects a region, window, full screen, scrolling capture, or web page capture.</p>
+        </article>
+        <article class="help-item">
+          <h3 data-i18n="ocrTitle">OCR and library search</h3>
+          <p data-i18n="ocrCopy">Include the OCR language, whether the text appears in the Library, and whether the source image is clear.</p>
+        </article>
+        <article class="help-item">
+          <h3 data-i18n="storeTitle">Microsoft Store</h3>
+          <p data-i18n="storeCopy">Microsoft Store manages installation, updates, purchases, and refunds. Pinaura support can help with app behavior after installation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-card">
+      <div>
+        <h2 data-i18n="contactTitle">Still stuck?</h2>
+        <p data-i18n="contactCopy">Email us with the details above and we’ll help you investigate.</p>
+      </div>
+      <a class="button" data-support-mail href="mailto:support@pinaura.app?subject=Pinaura%20support%20request">support@pinaura.app</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span data-i18n="copyright">&copy; 2026 Pinaura. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const copy = {
+      en: {
+        pageTitle: "Pinaura Support",
+        metaDescription: "Get help with Pinaura, collect diagnostics, and find answers for screenshots, recording, OCR, and Microsoft Store installs.",
+        navAria: "Main navigation", homeAria: "Pinaura home", languageAria: "Language",
+        navHome: "Home", navPrivacy: "Privacy", navSupport: "Support",
+        eyebrow: "Help center", heroTitle: "How can we help?",
+        heroCopy: "Find quick troubleshooting steps, collect useful diagnostics, or contact us when Pinaura is not behaving as expected.",
+        contactButton: "Contact support", diagnosticsButton: "Collect diagnostics",
+        essentialsAria: "Support essentials", tryTitle: "Try these first",
+        tryItem1: "Quit and reopen Pinaura from the system tray.",
+        tryItem2: "Check Microsoft Store for the latest Pinaura update.",
+        tryItem3: "Repeat the action and note which screenshot or recording mode you used.",
+        tryItem4: "For OCR issues, confirm that Windows has an OCR language installed.",
+        reportTitle: "Send a useful report", reportPrefix: "In Pinaura, open",
+        reportPath: "Settings > Performance > Diagnostics & logs", reportSuffix: ", then copy the diagnostic summary.",
+        reportItem1: "Your Windows and Pinaura versions",
+        reportItem2: "The capture or recording mode involved",
+        reportItem3: "What you expected and what happened instead",
+        reportItem4: "The copied diagnostic summary and relevant log details",
+        commonTitle: "Common areas", commonCopy: "A few details that help narrow down the cause quickly.",
+        screenshotsTitle: "Screenshots and recording",
+        screenshotsCopy: "Tell us whether the issue affects a region, window, full screen, scrolling capture, or web page capture.",
+        ocrTitle: "OCR and library search",
+        ocrCopy: "Include the OCR language, whether the text appears in the Library, and whether the source image is clear.",
+        storeTitle: "Microsoft Store",
+        storeCopy: "Microsoft Store manages installation, updates, purchases, and refunds. Pinaura support can help with app behavior after installation.",
+        contactTitle: "Still stuck?", contactCopy: "Email us with the details above and we’ll help you investigate.",
+        mailSubject: "Pinaura support request", copyright: "© 2026 Pinaura. All rights reserved."
+      },
+      fr: {
+        pageTitle: "Soutien Pinaura",
+        metaDescription: "Obtenez de l’aide avec Pinaura, recueillez des diagnostics et trouvez des réponses sur les captures, l’enregistrement, l’OCR et l’installation depuis Microsoft Store.",
+        navAria: "Navigation principale", homeAria: "Accueil de Pinaura", languageAria: "Langue",
+        navHome: "Accueil", navPrivacy: "Confidentialité", navSupport: "Soutien",
+        eyebrow: "Centre d’aide", heroTitle: "Comment pouvons-nous vous aider ?",
+        heroCopy: "Consultez des étapes de dépannage rapides, recueillez des diagnostics utiles ou communiquez avec nous lorsque Pinaura ne fonctionne pas comme prévu.",
+        contactButton: "Communiquer avec le soutien", diagnosticsButton: "Recueillir les diagnostics",
+        essentialsAria: "Ressources de soutien essentielles", tryTitle: "Essayez d’abord ceci",
+        tryItem1: "Quittez Pinaura et rouvrez-le depuis la zone de notification.",
+        tryItem2: "Recherchez la plus récente mise à jour de Pinaura dans Microsoft Store.",
+        tryItem3: "Répétez l’action et notez le mode de capture d’écran ou d’enregistrement utilisé.",
+        tryItem4: "Pour les problèmes d’OCR, vérifiez qu’une langue OCR est installée dans Windows.",
+        reportTitle: "Envoyer un rapport utile", reportPrefix: "Dans Pinaura, ouvrez",
+        reportPath: "Paramètres > Performance > Diagnostics et journaux", reportSuffix: ", puis copiez le résumé des diagnostics.",
+        reportItem1: "Vos versions de Windows et de Pinaura",
+        reportItem2: "Le mode de capture ou d’enregistrement concerné",
+        reportItem3: "Le résultat attendu et ce qui s’est produit",
+        reportItem4: "Le résumé des diagnostics copié et les détails pertinents des journaux",
+        commonTitle: "Sujets courants", commonCopy: "Quelques détails qui nous aident à cerner rapidement la cause.",
+        screenshotsTitle: "Captures d’écran et enregistrement",
+        screenshotsCopy: "Indiquez si le problème touche une région, une fenêtre, le plein écran, une capture défilante ou une page Web.",
+        ocrTitle: "OCR et recherche dans la bibliothèque",
+        ocrCopy: "Indiquez la langue OCR, si le texte apparaît dans la bibliothèque et si l’image source est nette.",
+        storeTitle: "Microsoft Store",
+        storeCopy: "Microsoft Store gère l’installation, les mises à jour, les achats et les remboursements. Le soutien Pinaura peut vous aider avec le fonctionnement de l’application après l’installation.",
+        contactTitle: "Le problème persiste ?", contactCopy: "Écrivez-nous avec les détails ci-dessus et nous vous aiderons à trouver la cause.",
+        mailSubject: "Demande de soutien Pinaura", copyright: "© 2026 Pinaura. Tous droits réservés."
+      }
+    };
+
+    function setLang(lang) {
+      const strings = copy[lang];
+      document.documentElement.lang = lang;
+      document.title = strings.pageTitle;
+      document.querySelector('meta[name="description"]').content = strings.metaDescription;
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        const value = strings[node.dataset.i18n];
+        if (value) node.textContent = value;
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
+        const value = strings[node.dataset.i18nAria];
+        if (value) node.setAttribute("aria-label", value);
+      });
+      document.querySelectorAll("[data-support-mail]").forEach((link) => {
+        link.href = `mailto:support@pinaura.app?subject=${encodeURIComponent(strings.mailSubject)}`;
+      });
+      document.querySelectorAll(".lang button").forEach((button) => {
+        const active = button.dataset.lang === lang;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      try { localStorage.setItem("pinaura-language", lang); } catch (_) {}
+    }
+
+    document.querySelectorAll(".lang button").forEach((button) => {
+      button.addEventListener("click", () => setLang(button.dataset.lang));
+    });
+
+    let initialLang = "en";
+    try {
+      const savedLang = localStorage.getItem("pinaura-language");
+      if (savedLang === "en" || savedLang === "fr") initialLang = savedLang;
+      else if ((navigator.language || "").toLowerCase().startsWith("fr")) initialLang = "fr";
+    } catch (_) {}
+    setLang(initialLang);
+  </script>
+</body>
+</html>

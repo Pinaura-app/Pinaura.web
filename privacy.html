@@ -1,1 +1,369 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pinaura Privacy Policy</title><link rel="canonical" href="https://pinaura.app/privacy"><style>body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#101418;color:#EEF4FA;line-height:1.6}main{max-width:860px;margin:0 auto;padding:48px 24px 72px}a{color:#75A8FF}h1{font-size:42px;line-height:1.05}h2{margin-top:34px}.back{display:inline-block;margin-bottom:24px;color:#A6B2C0}.card{border:1px solid #303B47;border-radius:10px;background:#171D23;padding:18px 20px;margin:16px 0}li{margin:8px 0}</style></head><body><main><a class="back" href="/">Pinaura</a><h1>Privacy Policy</h1><p>Pinaura is designed as a local-only Windows screenshot app. Screenshots, recordings, OCR text, thumbnails, metadata, settings, and logs are stored on your computer unless you choose to copy, export, open, paste, or share content with another app or service.</p><div class="card"><h2>Data stored locally</h2><p>Pinaura may store screenshots, recordings, OCR text, titles, tags, source metadata, thumbnails, annotation sidecars, settings, and diagnostic logs on your computer.</p></div><h2>Data sharing</h2><p>Pinaura does not intentionally upload screenshots, OCR text, recordings, microphone audio, or camera content to a Pinaura server. Content leaves your computer only when you copy, export, open, paste, or share it with another app or service.</p><h2>OCR and recording</h2><p>OCR uses local Windows capabilities when available. Microphone, camera, and optional system-audio recording features are controlled by local settings and are disabled unless you enable them for a recording workflow.</p><h2>Diagnostics</h2><p>Local logs help troubleshoot app behavior. They should not include full screenshot image contents, but may include file paths, timing details, settings summaries, and error messages.</p><h2>Contact</h2><p>Support: <a href="/support">pinaura.app/support</a></p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinaura Privacy Policy</title>
+  <meta name="description" content="Learn how Pinaura stores screenshots, recordings, OCR text, settings, and diagnostics locally on your Windows PC.">
+  <link rel="canonical" href="https://pinaura.app/privacy">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/pinaura-favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1116;
+      --surface: #151b22;
+      --text: #f3f7fb;
+      --muted: #aab6c4;
+      --border: #2b3744;
+      --blue-soft: rgba(67, 136, 255, .14);
+      --green: #64d8a2;
+      --shadow: 0 24px 60px rgba(0, 0, 0, .28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% -8%, rgba(38, 102, 214, .22), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+    }
+    a { color: #8bb6ff; }
+    a:hover { color: #b9d2ff; }
+    a:focus-visible { outline: 3px solid #8bb6ff; outline-offset: 4px; }
+
+    .site-header {
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(13, 17, 22, .82);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav, main, .footer-inner { width: min(100% - 40px, 920px); margin-inline: auto; }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 21px;
+      font-weight: 720;
+      letter-spacing: -.02em;
+    }
+    .brand img { width: 34px; height: 34px; object-fit: contain; }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .lang { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+    .lang button { border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font: 750 12px/1 "Segoe UI", Inter, Arial, sans-serif; padding: 7px 9px; }
+    .lang button.active { background: var(--blue-soft); color: #8bb6ff; }
+    .lang button:focus-visible { outline: 2px solid #8bb6ff; outline-offset: 2px; }
+
+    main { padding: 80px 0 88px; }
+    .hero { max-width: 800px; margin-bottom: 38px; }
+    .eyebrow {
+      display: inline-flex;
+      padding: 6px 10px;
+      border: 1px solid rgba(105, 157, 255, .28);
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #a9c8ff;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 16px 0 18px; font-size: clamp(44px, 8vw, 70px); line-height: .98; letter-spacing: -.045em; }
+    h2 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+    p { margin: 0; color: var(--muted); }
+    .hero > p { font-size: 19px; max-width: 760px; }
+    .updated { display: block; margin-top: 18px; color: #8290a0; font-size: 14px; }
+
+    .privacy-summary {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 17px;
+      align-items: start;
+      margin: 34px 0 48px;
+      border: 1px solid rgba(100, 216, 162, .3);
+      border-radius: 16px;
+      background: linear-gradient(130deg, rgba(52, 153, 111, .14), rgba(21, 27, 34, .97));
+      padding: 25px;
+      box-shadow: var(--shadow);
+    }
+    .summary-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(100, 216, 162, .14);
+      color: var(--green);
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .privacy-summary strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 18px; }
+
+    .policy-layout { display: grid; grid-template-columns: 190px 1fr; gap: 46px; align-items: start; }
+    .contents {
+      position: sticky;
+      top: 102px;
+      border-left: 1px solid var(--border);
+      padding-left: 17px;
+    }
+    .contents strong { display: block; margin-bottom: 10px; font-size: 13px; color: var(--text); text-transform: uppercase; letter-spacing: .07em; }
+    .contents a { display: block; padding: 5px 0; color: var(--muted); text-decoration: none; font-size: 14px; }
+    .contents a:hover { color: var(--text); }
+    .policy-sections { min-width: 0; }
+    .policy-section { scroll-margin-top: 104px; padding: 0 0 32px; margin: 0 0 32px; border-bottom: 1px solid var(--border); }
+    .policy-section:last-child { border-bottom: 0; margin-bottom: 0; }
+    .policy-section p + p { margin-top: 14px; }
+    .policy-section ul { margin: 15px 0 0; padding-left: 21px; color: var(--muted); }
+    .policy-section li { margin: 8px 0; padding-left: 4px; }
+    .policy-section strong { color: var(--text); }
+
+    .contact-card {
+      margin-top: 46px;
+      border: 1px solid rgba(93, 148, 255, .34);
+      border-radius: 16px;
+      background: linear-gradient(120deg, rgba(50, 111, 224, .18), rgba(21, 27, 34, .96));
+      padding: 26px;
+    }
+    footer { border-top: 1px solid rgba(255, 255, 255, .08); }
+    .footer-inner { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 14px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .nav, main, .footer-inner { width: min(100% - 28px, 920px); }
+      .nav-links { display: none; }
+      main { padding-top: 56px; }
+      .policy-layout { grid-template-columns: 1fr; gap: 28px; }
+      .contents { position: static; display: flex; flex-wrap: wrap; gap: 5px 16px; border-left: 0; border-bottom: 1px solid var(--border); padding: 0 0 18px; }
+      .contents strong { width: 100%; margin-bottom: 2px; }
+      .contents a { padding: 2px 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 24px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation" data-i18n-aria="navAria">
+      <a class="brand" href="index.html" aria-label="Pinaura home" data-i18n-aria="homeAria">
+        <img src="assets/pinaura-favicon-192x192.png" alt="">
+        <span>Pinaura</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="index.html" data-i18n="navHome">Home</a>
+          <a href="privacy.html" aria-current="page" data-i18n="navPrivacy">Privacy</a>
+          <a href="support.html" data-i18n="navSupport">Support</a>
+        </div>
+        <div class="lang" aria-label="Language" data-i18n-aria="languageAria">
+          <button type="button" class="active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow" data-i18n="eyebrow">Your data, your computer</span>
+      <h1 data-i18n="heroTitle">Privacy Policy</h1>
+      <p data-i18n="heroCopy">Pinaura is designed around a local Windows workflow. Your captures and the information used to organize them stay on your computer unless you choose to send them elsewhere.</p>
+      <span class="updated" data-i18n="updated">Last updated: August 23, 2026</span>
+    </section>
+
+    <aside class="privacy-summary" aria-label="Privacy summary" data-i18n-aria="summaryAria">
+      <span class="summary-icon" aria-hidden="true">✓</span>
+      <div>
+        <strong data-i18n="summaryTitle">The short version</strong>
+        <p data-i18n="summaryCopy">Pinaura does not intentionally upload screenshots, recordings, OCR text, microphone audio, or camera content to a Pinaura server. You decide when content leaves your computer.</p>
+      </div>
+    </aside>
+
+    <div class="policy-layout">
+      <nav class="contents" aria-label="Privacy policy sections" data-i18n-aria="contentsAria">
+        <strong data-i18n="contentsTitle">On this page</strong>
+        <a href="#local-data" data-i18n="contentsLocal">Local data</a>
+        <a href="#sharing" data-i18n="contentsSharing">Sharing</a>
+        <a href="#permissions" data-i18n="contentsPermissions">Permissions</a>
+        <a href="#diagnostics" data-i18n="contentsDiagnostics">Diagnostics</a>
+        <a href="#retention" data-i18n="contentsRetention">Retention</a>
+        <a href="#store" data-i18n="contentsStore">Microsoft Store</a>
+      </nav>
+
+      <div class="policy-sections">
+        <section class="policy-section" id="local-data">
+          <h2 data-i18n="localTitle">Data stored locally</h2>
+          <p data-i18n="localIntro">Pinaura may store the following information on your computer so its capture and library features work:</p>
+          <ul>
+            <li data-i18n="localItem1">Screenshots, recordings, thumbnails, and annotation data</li>
+            <li data-i18n="localItem2">OCR text, titles, tags, favorites, and source metadata</li>
+            <li data-i18n="localItem3">App settings, local indexes, caches, and diagnostic logs</li>
+          </ul>
+        </section>
+
+        <section class="policy-section" id="sharing">
+          <h2 data-i18n="sharingTitle">When content leaves your computer</h2>
+          <p data-i18n="sharingCopy">Content leaves your computer only when you choose to copy, export, open, paste, or share it with another application or service. The privacy practices of that destination then apply to the content you send.</p>
+        </section>
+
+        <section class="policy-section" id="permissions">
+          <h2 data-i18n="permissionsTitle">OCR, microphone, camera, and system audio</h2>
+          <p data-i18n="permissionsCopy1">OCR uses local Windows capabilities when available. Microphone, camera, and optional system-audio features are controlled by your local settings and Windows permissions.</p>
+          <p data-i18n="permissionsCopy2">These sources are used only when you enable them as part of a recording workflow.</p>
+        </section>
+
+        <section class="policy-section" id="diagnostics">
+          <h2 data-i18n="diagnosticsTitle">Diagnostics and logs</h2>
+          <p data-i18n="diagnosticsCopy1">Local logs help troubleshoot app behavior. They are not intended to contain full screenshot image contents, but they may include file paths, timing details, device information, settings summaries, and error messages.</p>
+          <p data-i18n="diagnosticsCopy2">You control whether you copy or send diagnostic information to support.</p>
+        </section>
+
+        <section class="policy-section" id="retention">
+          <h2 data-i18n="retentionTitle">Retention and deletion</h2>
+          <p data-i18n="retentionCopy1">Your retention settings determine how long captures remain in the local Library. You can keep captures indefinitely, protect favorites, run cleanup, or delete items yourself.</p>
+          <p data-i18n="retentionCopy2">Uninstall behavior and files stored outside the app’s managed data folders may depend on Windows and the location you selected.</p>
+        </section>
+
+        <section class="policy-section" id="store">
+          <h2 data-i18n="storeTitle">Microsoft Store</h2>
+          <p data-i18n="storeCopy">Microsoft Store manages Pinaura installation, updates, purchases, and refunds. Microsoft’s own privacy terms apply to information processed by the Store.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="contact-card">
+      <h2 data-i18n="contactTitle">Privacy questions</h2>
+      <p><span data-i18n="contactPrefix">Contact</span> <a data-privacy-mail href="mailto:support@pinaura.app?subject=Pinaura%20privacy%20question">support@pinaura.app</a> <span data-i18n="contactOr">or visit the</span> <a href="support.html" data-i18n="contactSupportLink">Pinaura support page</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span data-i18n="copyright">&copy; 2026 Pinaura. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="support.html" data-i18n="navSupport">Support</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const copy = {
+      en: {
+        pageTitle: "Pinaura Privacy Policy",
+        metaDescription: "Learn how Pinaura stores screenshots, recordings, OCR text, settings, and diagnostics locally on your Windows PC.",
+        navAria: "Main navigation", homeAria: "Pinaura home", languageAria: "Language",
+        navHome: "Home", navPrivacy: "Privacy", navSupport: "Support",
+        eyebrow: "Your data, your computer", heroTitle: "Privacy Policy",
+        heroCopy: "Pinaura is designed around a local Windows workflow. Your captures and the information used to organize them stay on your computer unless you choose to send them elsewhere.",
+        updated: "Last updated: August 23, 2026",
+        summaryAria: "Privacy summary", summaryTitle: "The short version",
+        summaryCopy: "Pinaura does not intentionally upload screenshots, recordings, OCR text, microphone audio, or camera content to a Pinaura server. You decide when content leaves your computer.",
+        contentsAria: "Privacy policy sections", contentsTitle: "On this page",
+        contentsLocal: "Local data", contentsSharing: "Sharing", contentsPermissions: "Permissions",
+        contentsDiagnostics: "Diagnostics", contentsRetention: "Retention", contentsStore: "Microsoft Store",
+        localTitle: "Data stored locally",
+        localIntro: "Pinaura may store the following information on your computer so its capture and library features work:",
+        localItem1: "Screenshots, recordings, thumbnails, and annotation data",
+        localItem2: "OCR text, titles, tags, favorites, and source metadata",
+        localItem3: "App settings, local indexes, caches, and diagnostic logs",
+        sharingTitle: "When content leaves your computer",
+        sharingCopy: "Content leaves your computer only when you choose to copy, export, open, paste, or share it with another application or service. The privacy practices of that destination then apply to the content you send.",
+        permissionsTitle: "OCR, microphone, camera, and system audio",
+        permissionsCopy1: "OCR uses local Windows capabilities when available. Microphone, camera, and optional system-audio features are controlled by your local settings and Windows permissions.",
+        permissionsCopy2: "These sources are used only when you enable them as part of a recording workflow.",
+        diagnosticsTitle: "Diagnostics and logs",
+        diagnosticsCopy1: "Local logs help troubleshoot app behavior. They are not intended to contain full screenshot image contents, but they may include file paths, timing details, device information, settings summaries, and error messages.",
+        diagnosticsCopy2: "You control whether you copy or send diagnostic information to support.",
+        retentionTitle: "Retention and deletion",
+        retentionCopy1: "Your retention settings determine how long captures remain in the local Library. You can keep captures indefinitely, protect favorites, run cleanup, or delete items yourself.",
+        retentionCopy2: "Uninstall behavior and files stored outside the app’s managed data folders may depend on Windows and the location you selected.",
+        storeTitle: "Microsoft Store",
+        storeCopy: "Microsoft Store manages Pinaura installation, updates, purchases, and refunds. Microsoft’s own privacy terms apply to information processed by the Store.",
+        contactTitle: "Privacy questions", contactPrefix: "Contact", contactOr: "or visit the",
+        contactSupportLink: "Pinaura support page", mailSubject: "Pinaura privacy question",
+        copyright: "© 2026 Pinaura. All rights reserved."
+      },
+      fr: {
+        pageTitle: "Politique de confidentialité de Pinaura",
+        metaDescription: "Découvrez comment Pinaura conserve localement les captures, les enregistrements, le texte OCR, les paramètres et les diagnostics sur votre PC Windows.",
+        navAria: "Navigation principale", homeAria: "Accueil de Pinaura", languageAria: "Langue",
+        navHome: "Accueil", navPrivacy: "Confidentialité", navSupport: "Soutien",
+        eyebrow: "Vos données, votre ordinateur", heroTitle: "Politique de confidentialité",
+        heroCopy: "Pinaura est conçu autour d’un flux de travail Windows local. Vos captures et les renseignements utilisés pour les organiser restent sur votre ordinateur, sauf si vous choisissez de les envoyer ailleurs.",
+        updated: "Dernière mise à jour : 23 août 2026",
+        summaryAria: "Résumé de la confidentialité", summaryTitle: "En bref",
+        summaryCopy: "Pinaura ne téléverse pas intentionnellement les captures d’écran, les enregistrements, le texte OCR, le son du microphone ou le contenu de la caméra vers un serveur de Pinaura. Vous décidez quand le contenu quitte votre ordinateur.",
+        contentsAria: "Sections de la politique de confidentialité", contentsTitle: "Sur cette page",
+        contentsLocal: "Données locales", contentsSharing: "Partage", contentsPermissions: "Autorisations",
+        contentsDiagnostics: "Diagnostics", contentsRetention: "Conservation", contentsStore: "Microsoft Store",
+        localTitle: "Données conservées localement",
+        localIntro: "Pinaura peut conserver les renseignements suivants sur votre ordinateur pour assurer le fonctionnement des fonctions de capture et de bibliothèque :",
+        localItem1: "Captures d’écran, enregistrements, miniatures et données d’annotation",
+        localItem2: "Texte OCR, titres, étiquettes, favoris et métadonnées de la source",
+        localItem3: "Paramètres de l’application, index locaux, caches et journaux de diagnostic",
+        sharingTitle: "Quand le contenu quitte votre ordinateur",
+        sharingCopy: "Le contenu quitte votre ordinateur seulement lorsque vous choisissez de le copier, de l’exporter, de l’ouvrir, de le coller ou de le partager avec une autre application ou un autre service. Les pratiques de confidentialité de cette destination s’appliquent alors au contenu envoyé.",
+        permissionsTitle: "OCR, microphone, caméra et son du système",
+        permissionsCopy1: "L’OCR utilise les fonctions locales de Windows lorsqu’elles sont disponibles. Le microphone, la caméra et les fonctions optionnelles de son du système sont contrôlés par vos paramètres locaux et les autorisations de Windows.",
+        permissionsCopy2: "Ces sources sont utilisées uniquement lorsque vous les activez dans le cadre d’un enregistrement.",
+        diagnosticsTitle: "Diagnostics et journaux",
+        diagnosticsCopy1: "Les journaux locaux aident à résoudre les problèmes de l’application. Ils ne sont pas conçus pour contenir les images complètes de vos captures, mais peuvent inclure des chemins de fichiers, des données de minutage, des renseignements sur les appareils, des résumés de paramètres et des messages d’erreur.",
+        diagnosticsCopy2: "Vous décidez si vous copiez ou envoyez les renseignements de diagnostic au soutien.",
+        retentionTitle: "Conservation et suppression",
+        retentionCopy1: "Vos paramètres de conservation déterminent combien de temps les captures restent dans la bibliothèque locale. Vous pouvez les conserver indéfiniment, protéger les favoris, effectuer un nettoyage ou supprimer vous-même des éléments.",
+        retentionCopy2: "Le comportement lors de la désinstallation et les fichiers conservés hors des dossiers de données gérés par l’application peuvent dépendre de Windows et de l’emplacement choisi.",
+        storeTitle: "Microsoft Store",
+        storeCopy: "Microsoft Store gère l’installation de Pinaura, les mises à jour, les achats et les remboursements. Les propres conditions de confidentialité de Microsoft s’appliquent aux renseignements traités par le Store.",
+        contactTitle: "Questions sur la confidentialité", contactPrefix: "Écrivez à", contactOr: "ou consultez la",
+        contactSupportLink: "page de soutien Pinaura", mailSubject: "Question sur la confidentialité de Pinaura",
+        copyright: "© 2026 Pinaura. Tous droits réservés."
+      }
+    };
+
+    function setLang(lang) {
+      const strings = copy[lang];
+      document.documentElement.lang = lang;
+      document.title = strings.pageTitle;
+      document.querySelector('meta[name="description"]').content = strings.metaDescription;
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        const value = strings[node.dataset.i18n];
+        if (value) node.textContent = value;
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
+        const value = strings[node.dataset.i18nAria];
+        if (value) node.setAttribute("aria-label", value);
+      });
+      document.querySelector("[data-privacy-mail]").href = `mailto:support@pinaura.app?subject=${encodeURIComponent(strings.mailSubject)}`;
+      document.querySelectorAll(".lang button").forEach((button) => {
+        const active = button.dataset.lang === lang;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      try { localStorage.setItem("pinaura-language", lang); } catch (_) {}
+    }
+
+    document.querySelectorAll(".lang button").forEach((button) => {
+      button.addEventListener("click", () => setLang(button.dataset.lang));
+    });
+
+    let initialLang = "en";
+    try {
+      const savedLang = localStorage.getItem("pinaura-language");
+      if (savedLang === "en" || savedLang === "fr") initialLang = savedLang;
+      else if ((navigator.language || "").toLowerCase().startsWith("fr")) initialLang = "fr";
+    } catch (_) {}
+    setLang(initialLang);
+  </script>
+</body>
+</html>
