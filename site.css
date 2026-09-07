@@ -1,0 +1,89 @@
+/* Marketing refresh: real product footage, clear offer, quiet supporting detail. */
+:root{--bg:#0b1017;--surface:#131c28;--surface-2:#1a2738;--ink:#f3f6fb;--muted:#aebbd0;--border:#28364a;--primary:#75a8ff;--primary-soft:#192e4f;--font:"Segoe UI Variable","Segoe UI",Arial,sans-serif}
+body{background:radial-gradient(ellipse at 50% 20%,#152d51 0,transparent 39%),var(--bg);font-size:16px;line-height:1.6}
+.wrap{width:min(1120px,calc(100% - 48px))}
+.nav{min-height:88px;border-bottom:1px solid #ffffff12;gap:24px}
+.brand{font-size:22px;letter-spacing:-.6px;font-weight:650}
+.brand img{width:36px;height:36px}
+.nav-links{gap:24px;font-weight:500}
+.nav-links a{padding:10px 0}
+.lang{border-radius:8px;background:#101a28}
+.lang button{border-radius:5px;font-size:14px;min-height:34px}
+.hero{display:block;text-align:center;padding:80px 0 34px}
+.hero>div{max-width:900px;margin:auto}
+.eyebrow{border:0;background:transparent;padding:0;color:var(--primary);font:600 14px/1.5 var(--font);text-transform:none;letter-spacing:.02em}
+.hero h1{max-width:880px;margin:20px auto 0;font-size:clamp(44px,6.6vw,80px);font-weight:650;line-height:1.06;letter-spacing:-.052em;text-wrap:balance}
+.hero-copy{max-width:650px;font-size:19px;line-height:1.65;margin:24px auto 0;color:#b7c5d8}
+.hero .actions{justify-content:center;gap:12px;margin-top:28px}
+.button{font-size:15px;min-height:50px;padding:12px 22px;border-radius:8px;font-weight:600;line-height:1.4;gap:18px;transition:background .15s,border-color .15s}
+.button.store-cta{background:#79aaff;color:#0a1930;border:1px solid #8eb8ff;box-shadow:0 6px 22px #07102455}
+.button.store-cta:hover{background:#9ac0ff;transform:none}
+.button.demo-cta{background:#142136;color:#e0eaff;border-color:#344967}
+.purchase-note{margin:16px 0 0;font-size:14px;color:#c0cee0}
+.purchase-note strong{font-weight:650;color:#fff}
+.region-note{font-size:13px!important;line-height:1.6!important;color:var(--muted)!important;margin:7px 0 0!important}
+.workflow-demo{display:block;margin:8px auto 0;padding:0;background:#101925;border:1px solid #395477;border-radius:12px;box-shadow:0 32px 100px #02081488;overflow:hidden}
+.workflow-demo-copy{display:flex;align-items:center;gap:10px;padding:13px 20px;max-width:none;margin-bottom:0;border-bottom:1px solid #293b52}
+.workflow-demo-copy h2{font-size:14px;line-height:1.5;letter-spacing:0;font-weight:500;margin:0;color:#d1dceb}
+.demo-indicator{width:7px;height:7px;border-radius:50%;background:#8fbaff;flex:none}
+.demo-platform{margin-left:auto;color:#9dafc8;font-size:13px}
+.workflow-video-shell{border:0;border-radius:0;box-shadow:none;aspect-ratio:16/9;background:#101418;max-height:none}
+.workflow-video-shell video{display:block;width:100%;height:100%;object-fit:contain;visibility:visible}
+.workflow-steps{display:flex;justify-content:space-around;gap:18px;flex-wrap:wrap;padding:16px 20px;color:#b9cbe4;font-size:14px;border-top:1px solid #293b52}
+.feature-band{background:transparent;border:0;margin:0}
+.section{padding:88px 0}
+.section-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:32px}
+.section-head h2,.trust-card h2,.final-head h2{font-size:clamp(30px,3.6vw,44px);font-weight:600;line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
+.section-head p{font-size:17px;line-height:1.7;max-width:none}
+.feature-grid{gap:26px}
+.feature,.feature.dark{background:transparent;color:var(--ink);border:0;border-top:1px solid var(--border);border-radius:0;padding:26px 0;box-shadow:none;min-height:0}
+.feature h3{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:18px 0 10px}
+.feature p,.feature.dark p{color:var(--muted);font-size:16px;line-height:1.7}
+.feature-icon,.feature.dark .feature-icon{border:1px solid #314766;background:#15273e;color:#9bc2ff;border-radius:10px;width:42px;height:42px}
+#media{border-top:1px solid var(--border);padding-top:72px}
+.tool-explorer{border-color:var(--border);border-radius:12px;box-shadow:none;background:#101925}
+.tool-list{background:#101925}
+.tool-list button{border-radius:8px;padding:18px;text-align:left}
+.tool-list button strong{font-size:16px}
+.tool-list button span{font-size:14px;line-height:1.5}
+.tool-list button.active{background:#1b304e;border-color:#5279ad}
+.tool-stage{background:#101925}
+.tool-detail h3,.recording-copy h3{font-size:27px;line-height:1.2;letter-spacing:-.025em}
+.tool-detail p,.recording-copy p{font-size:16px;line-height:1.7}
+.tool-pill{font-size:13px}
+.recording-showcase{margin-top:40px;border:0;border-radius:0;border-top:1px solid var(--border);background:transparent;box-shadow:none;padding:42px 0}
+.recording-shot{background:#111c2a;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.more-tools{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:10px}
+.more-tools>summary{padding:24px 4px;cursor:pointer;font-size:16px;color:#bfd4f2;font-weight:550}
+.more-tools[open]>summary{border-bottom:1px solid var(--border)}
+.annotation-explorer{margin-top:28px}
+.trust{padding-top:12px;gap:32px}
+.trust-card,.trust-card.dark{background:#131e2d;border:1px solid var(--border);border-radius:12px;padding:32px;box-shadow:none;color:var(--ink)}
+.trust-card h2{font-size:29px}
+.trust-card p,.trust-card.dark p,.trust-card li,.trust-card.dark li{font-size:16px;line-height:1.7;color:var(--muted)}
+.trust-card ul{padding-left:20px}
+.trust-card li{margin-top:12px}
+.faq-section{padding-top:0}
+.faq-list details{background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:22px 0}
+.faq-list summary{font-size:17px;font-weight:550}
+.faq-list p{font-size:16px;line-height:1.75;max-width:850px}
+.final-cta{padding:56px 0 90px;border-top:1px solid var(--border);background:transparent}
+.final-head{max-width:750px;margin:0 auto 36px;text-align:center}
+.final-head img{width:48px;height:48px;margin:0 auto 20px}
+.final-head h2{margin:0}
+.final-head p{font-size:18px;color:var(--muted)}
+.audience-grid{grid-template-columns:1.2fr 1fr;gap:24px;max-width:940px;margin:auto}
+.audience-card,.audience-card.dark{background:#131e2d;color:var(--ink);border:1px solid var(--border);border-radius:12px;padding:32px;box-shadow:none}
+.audience-card.dark{border-color:#6c97d2;background:#17283f}
+.audience-card h3{font-size:22px;margin:0;font-weight:600}
+.audience-card p,.audience-card.dark p{font-size:16px;line-height:1.7;color:#b9c7da}
+.purchase-price{font-size:42px;line-height:1.2;letter-spacing:-.045em;font-weight:650;margin-top:20px}
+.footer{background:#0b1017;border-top:1px solid var(--border);font-size:14px}
+:focus-visible{outline:2px solid #a7c9ff;outline-offset:5px}
+section[id]{scroll-margin-top:24px}
+.skip-link{position:absolute;left:20px;top:-90px;padding:10px 18px;background:#fff;color:#101418;z-index:10;border-radius:5px}
+.skip-link:focus{top:12px}
+@media(min-width:1000px){.hero h1{max-width:870px}.workflow-demo{max-width:1040px}}
+@media(max-width:800px){.nav{flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px}.nav-right{gap:16px;flex-wrap:wrap}.nav-links{gap:18px;flex-wrap:wrap}.hero{padding:52px 0 26px}.hero h1{font-size:clamp(40px,7.6vw,62px)}.section-head{grid-template-columns:1fr;gap:14px}.section{padding:60px 0}.audience-grid{grid-template-columns:1fr}.trust{grid-template-columns:1fr;padding-top:0}.faq-section{padding-top:0}.demo-platform{display:none}.feature-grid{gap:22px}.final-cta{padding:48px 0 60px}}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}.nav{display:flex;flex-wrap:wrap}.nav-right{width:100%;justify-content:space-between;gap:12px}.nav-links{display:flex;gap:14px;font-size:14px}.nav-links a[href='#pin'],.nav-links a[href='#privacy']{display:none}.hero-copy{font-size:17px}.hero h1{font-size:44px;letter-spacing:-.045em}.hero .actions{flex-direction:column;align-items:stretch;max-width:330px;margin-left:auto;margin-right:auto}.workflow-demo-copy{padding:12px}.workflow-steps{gap:6px;flex-direction:column;padding:14px 18px}.workflow-demo{border-radius:8px}.feature-grid{grid-template-columns:1fr}.feature{padding:20px 0}.section-head h2{font-size:32px}.trust-card,.trust-card.dark,.audience-card{padding:24px}.tool-detail h3,.recording-copy h3{font-size:25px}.tool-list button{min-width:150px}.purchase-price{font-size:38px}.lang button{min-height:38px}.region-note{max-width:330px;margin-left:auto!important;margin-right:auto!important}.footer .wrap{gap:14px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.workflow-video-shell video{visibility:visible}}
