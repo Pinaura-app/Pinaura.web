@@ -5,6 +5,7 @@ body{background:radial-gradient(ellipse at 50% 20%,#152d51 0,transparent 39%),va
 .nav{min-height:88px;border-bottom:1px solid #ffffff12;gap:24px}
 .brand{font-size:22px;letter-spacing:-.6px;font-weight:650}
 .brand img{width:36px;height:36px}
+.brand img.brand-wordmark{width:148px;height:auto}
 .nav-links{gap:24px;font-weight:500}
 .nav-links a{padding:10px 0}
 .lang{border-radius:8px;background:#101a28}
