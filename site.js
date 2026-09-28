@@ -5,8 +5,8 @@ Object.assign(copy.en, {
   heroTitle: "Keep the screenshot. Keep your focus.",
   heroCopy: "Capture the detail you need and keep it above your apps. Mark it up, copy its text, or record an explanation—all with Pinaura for Windows.",
   storeCta: "Get Pinaura for Windows", watchDemo: "See it in action ↓",
-  priceShort: "CAD $7.99", purchaseShort: "One-time purchase. No subscription.",
-  regionNote: "Price shown for Canada. Your local price appears in Microsoft Store.",
+  priceShort: "See local price in Microsoft Store", purchaseShort: "One-time purchase. No subscription.",
+  regionNote: "Price and availability vary by region. Microsoft Store shows your final price.",
   workflowTitle: "Your reference. Right beside your work.", demoPlatform: "Pinaura on Windows",
   stepCapture: "01 / Capture a detail", stepPin: "02 / Keep it on top", stepWork: "03 / Carry on working",
   pinTitle: "For the moments between windows.",
@@ -26,7 +26,7 @@ Object.assign(copy.en, {
   privacyCopy1: "Screenshots, recordings, and recognized text stay on your computer. Pinaura keeps your library local.",
   faqDifferentQ: "Why use Pinaura for screenshots?",
   faqDifferentA: "Pinaura turns a capture into a floating reference above your other apps. Keep figures or instructions visible, annotate directly on the capture, copy text from it, and find it again in your local library.",
-  faqPurchaseA: "Pinaura costs CAD $7.99 in the Canadian Microsoft Store as a one-time purchase, with no subscription. Your local Store shows the price for your region. There is currently no free trial. For organizational licensing, contact info@pinaura.app.",
+  faqPurchaseA: "Pinaura is a one-time purchase in Microsoft Store, with no subscription. The Store shows the price for your region. There is currently no free trial. For organizational licensing, contact info@pinaura.app.",
   finalTitle: "Keep your next good idea in view.", finalCopy: "Capture, pin, annotate, and record. One purchase.",
   individualTitle: "Pinaura for Windows", individualCopy: "Includes screenshot capture, pinning, annotations, text extraction, the local library, and screen recording.",
   enterpriseTitle: "Bringing Pinaura to your team?", enterpriseCopy: "Get in touch about volume licensing, managed deployment, or questions about using Pinaura at work.", enterpriseCta: "Talk to us"
@@ -37,8 +37,8 @@ Object.assign(copy.fr, {
   heroTitle: "Gardez la capture. Gardez le fil.",
   heroCopy: "Capturez le détail utile et gardez-le au-dessus de vos applications. Annotez-le, copiez son texte ou enregistrez une explication avec Pinaura pour Windows.",
   storeCta: "Obtenir Pinaura pour Windows", watchDemo: "Voir Pinaura en action ↓",
-  priceShort: "7,99 $ CA", purchaseShort: "Achat unique. Sans abonnement.",
-  regionNote: "Prix affiché pour le Canada. Le Microsoft Store indique le prix de votre région.",
+  priceShort: "Voir le prix dans le Microsoft Store", purchaseShort: "Achat unique. Sans abonnement.",
+  regionNote: "Le prix et la disponibilité varient selon la région. Le Microsoft Store indique le prix final.",
   workflowTitle: "Votre référence. Juste à côté du travail.", demoPlatform: "Pinaura sur Windows",
   stepCapture: "01 / Capturez un détail", stepPin: "02 / Gardez-le au premier plan", stepWork: "03 / Continuez votre travail",
   pinTitle: "Pour tout ce qui se passe entre deux fenêtres.",
@@ -57,22 +57,57 @@ Object.assign(copy.fr, {
   privacyTitle: "Vos captures restent chez vous.", privacyCopy1: "Captures, enregistrements et texte reconnu restent sur votre ordinateur. Votre bibliothèque Pinaura est locale.",
   faqDifferentQ: "Pourquoi utiliser Pinaura pour mes captures ?",
   faqDifferentA: "Pinaura transforme une capture en référence flottante au-dessus de vos applications. Gardez les chiffres ou les consignes visibles, annotez la capture, copiez son texte et retrouvez-la dans votre bibliothèque locale.",
-  faqPurchaseA: "Pinaura coûte 7,99 $ CA dans le Microsoft Store canadien : un achat unique, sans abonnement. Votre Store indique le prix de votre région. Aucun essai gratuit n’est offert actuellement. Pour les licences d’organisation, écrivez à info@pinaura.app.",
+  faqPurchaseA: "Pinaura est vendu par le Microsoft Store en un seul achat, sans abonnement. Le Store indique le prix de votre région. Aucun essai gratuit n’est offert actuellement. Pour les licences d’organisation, écrivez à info@pinaura.app.",
   finalTitle: "Gardez votre prochaine bonne idée en vue.", finalCopy: "Capturez, épinglez, annotez et enregistrez. Un seul achat.",
   individualTitle: "Pinaura pour Windows", individualCopy: "Comprend les captures, l’épinglage, les annotations, l’extraction de texte, la bibliothèque locale et l’enregistrement d’écran.",
   enterpriseTitle: "Pinaura pour votre équipe ?", enterpriseCopy: "Contactez-nous pour les licences en volume, le déploiement géré ou vos questions sur l’utilisation au travail.", enterpriseCta: "Nous contacter"
 });
 
-// Keep localized buttons on the product page where visitors can review their price.
+// GitHub Pages cannot read a visitor's Store market. Use the browser's region
+// only for prices confirmed in Partner Center; otherwise defer to the Store.
+const confirmedMarketPrices = {
+  CA: { en: "CAD $3.99", fr: "3,99 $ CA" }
+};
+
+function preferredBrowserMarket() {
+  const locales = navigator.languages?.length ? navigator.languages : [navigator.language];
+  for (const locale of locales) {
+    try {
+      const market = new Intl.Locale(locale).region;
+      if (market) return market.toUpperCase();
+    } catch (_) {}
+  }
+  return "";
+}
+
+const preferredMarket = preferredBrowserMarket();
+
+function updateRegionalPrice(lang) {
+  const price = confirmedMarketPrices[preferredMarket];
+  const label = price ? price[lang] : copy[lang].priceShort;
+  const note = price
+    ? (lang === "fr"
+      ? "Prix canadien. Le Microsoft Store indique le prix final selon votre compte et votre région."
+      : "Canadian price. Microsoft Store shows the final price for your account and region.")
+    : copy[lang].regionNote;
+  document.querySelectorAll('[data-i18n="priceShort"]').forEach(node => { node.textContent = label; });
+  document.querySelectorAll('[data-i18n="regionNote"]').forEach(node => { node.textContent = note; });
+  document.querySelectorAll('.purchase-price').forEach(node => {
+    node.classList.toggle('local-price-fallback', !price);
+  });
+}
+
+// The Store chooses its own market from the customer's account and location.
 const originalSetLang = setLang;
 setLang = function(lang) {
   originalSetLang(lang);
   document.querySelectorAll('[data-store-link]').forEach(link => {
-    link.href = 'https://apps.microsoft.com/detail/9mwc18hxhgcz?hl=' + (lang === 'fr' ? 'fr-CA' : 'en-CA');
+    link.href = 'https://apps.microsoft.com/detail/9mwc18hxhgcz';
     link.setAttribute('aria-label', lang === 'fr' ? 'Voir Pinaura dans le Microsoft Store' : 'View Pinaura in Microsoft Store');
   });
   document.querySelector('.skip-link').textContent = lang === 'fr' ? 'Aller au contenu' : 'Skip to content';
   document.querySelectorAll('.lang button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
+  updateRegionalPrice(lang);
 };
 setLang(currentLang);
 

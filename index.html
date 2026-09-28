@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pinaura — Keep the screenshot. Keep your focus.</title>
-  <meta name="description" content="Capture, pin, annotate, and record on Windows. Keep references above your apps and copy text from screenshots. CAD $7.99, one-time purchase through Microsoft Store.">
+  <meta name="description" content="Capture, pin, annotate, and record on Windows. Keep references above your apps and copy text from screenshots. One-time purchase through Microsoft Store; check the price for your region.">
   <link rel="canonical" href="https://pinaura.app/">
   <meta property="og:url" content="https://pinaura.app/">
   <meta name="twitter:card" content="summary_large_image">
@@ -1849,7 +1849,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=20260928-price2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1884,8 +1884,8 @@
           </a>
           <a class="button demo-cta" href="#workflow-demo" data-i18n="watchDemo">See it in action ↓</a>
         </div>
-        <p class="purchase-note"><strong data-i18n="priceShort">CAD $7.99</strong><span aria-hidden="true"> · </span><span data-i18n="purchaseShort">One-time purchase. No subscription.</span></p>
-        <p class="region-note" data-i18n="regionNote">Price shown for Canada. Your local price appears in Microsoft Store.</p>
+        <p class="purchase-note"><strong data-i18n="priceShort">See local price in Microsoft Store</strong><span aria-hidden="true"> · </span><span data-i18n="purchaseShort">One-time purchase. No subscription.</span></p>
+        <p class="region-note" data-i18n="regionNote">Price and availability vary by region. Microsoft Store shows your final price.</p>
       </div>
     </section>
 
@@ -1895,8 +1895,10 @@
         <span class="demo-platform" data-i18n="demoPlatform">Pinaura on Windows</span>
       </div>
       <div class="workflow-video-shell">
-        <video muted loop playsinline controls controlslist="nodownload noremoteplayback" disablepictureinpicture preload="metadata" poster="assets/pinaura-hero-demo-poster.jpg" aria-label="Pinaura workflow showing loan terms captured and pinned beside a debt schedule">
-          <source src="assets/pinaura-hero-demo.mp4" type="video/mp4">
+        <video muted loop playsinline controls controlslist="nodownload noremoteplayback" disablepictureinpicture preload="metadata" poster="assets/pinaura-launch-poster.jpg" aria-label="Pinaura capturing, pinning, annotating, and copying text from a fictional project checklist">
+          <source src="assets/pinaura-launch.mp4" type="video/mp4">
+          <track kind="captions" src="assets/pinaura-launch.en.vtt" srclang="en" label="English">
+          <track kind="captions" src="assets/pinaura-launch.fr.vtt" srclang="fr" label="Français">
         </video>
       </div>
       <div class="workflow-steps"><span data-i18n="stepCapture">01 / Capture a detail</span><span data-i18n="stepPin">02 / Keep it on top</span><span data-i18n="stepWork">03 / Carry on working</span></div>
@@ -1941,30 +1943,30 @@
       <div class="tool-explorer" aria-label="Interactive Pinaura tool explorer">
         <span class="mobile-swipe-hint tool-swipe-hint" data-i18n="swipeExplore">Swipe to explore</span>
         <div class="tool-list" role="tablist" aria-label="Pinaura tools">
-          <button type="button" class="active" data-tool="capture" role="tab" aria-selected="true">
-            <strong>Capture</strong><span>Start from the compact launcher.</span>
+          <button type="button" class="active" data-tool="pin" role="tab" aria-selected="true">
+            <strong>Pin</strong><span>Keep your reference in sight.</span>
           </button>
-          <button type="button" data-tool="pin" role="tab" aria-selected="false">
-            <strong>Pin</strong><span>Keep a screenshot visible beside your work.</span>
+          <button type="button" data-tool="capture" role="tab" aria-selected="false">
+            <strong>Capture</strong><span>Capture just what you need.</span>
+          </button>
+          <button type="button" data-tool="annotate" role="tab" aria-selected="false">
+            <strong>Annotate</strong><span>Show exactly what you mean.</span>
           </button>
           <button type="button" data-tool="ocr" role="tab" aria-selected="false">
-            <strong>OCR</strong><span>Extract searchable text from local captures.</span>
+            <strong>Copy text</strong><span>Skip the retyping.</span>
           </button>
           <button type="button" data-tool="library" role="tab" aria-selected="false">
-            <strong>Library</strong><span>Find screenshots by title, tag, and OCR text.</span>
-          </button>
-          <button type="button" data-tool="restore" role="tab" aria-selected="false">
-            <strong>Restore</strong><span>Preview and reopen recent captures from the tray.</span>
+            <strong>Library</strong><span>Find it when you need it again.</span>
           </button>
         </div>
         <div class="tool-stage">
           <figure class="tool-shot">
-            <img id="tool-image" src="Screenshots_demo/capture_launcher.png" alt="Pinaura capture launcher screenshot">
+            <img id="tool-image" src="assets/card-pin.webp" width="1600" height="1000" alt="A fictional launch checklist pinned beside an announcement draft">
           </figure>
           <div class="tool-detail">
-            <span class="tool-pill" id="tool-kicker">Capture</span>
-            <h3 id="tool-title">Choose the capture you need.</h3>
-            <p id="tool-copy">Open the capture launcher with a shortcut or from the system tray, then choose from a wide range of options: region, window, full screen, delayed, scrolling, or web page capture.</p>
+            <span class="tool-pill" id="tool-kicker">Pin</span>
+            <h3 id="tool-title">Keep your reference in sight.</h3>
+            <p id="tool-copy">Keep a checklist, a figure, or a reference above your other apps. Read and work without switching back and forth.</p>
           </div>
         </div>
       </div>
@@ -2090,7 +2092,7 @@
       <div class="audience-grid" aria-label="Choose how to get Pinaura">
         <article class="audience-card dark">
           <h3 data-i18n="individualTitle">Pinaura for Windows</h3>
-          <div class="purchase-price"><span data-i18n="priceShort">CAD $7.99</span></div>
+          <div class="purchase-price local-price-fallback"><span data-i18n="priceShort">See local price in Microsoft Store</span></div>
           <p data-i18n="purchaseShort">One-time purchase. No subscription.</p>
           <p data-i18n="individualCopy">Includes screenshot capture, pinning, annotations, text extraction, the local library, and screen recording.</p>
           <div class="actions">
@@ -2098,7 +2100,7 @@
               <span data-i18n="storeCta">Get Pinaura for Windows</span><span aria-hidden="true">↗</span>
             </a>
           </div>
-          <p class="region-note" data-i18n="regionNote">Price shown for Canada. Your local price appears in Microsoft Store.</p>
+          <p class="region-note" data-i18n="regionNote">Price and availability vary by region. Microsoft Store shows your final price.</p>
         </article>
         <article class="audience-card">
           <h3 data-i18n="enterpriseTitle">For enterprise and teams</h3>
@@ -2209,22 +2211,91 @@
     };
 
     const toolDetails = {
-      en: {
-        capture: { name: "Capture", hint: "Start from the compact launcher.", title: "Choose the capture you need.", copy: "Open the capture launcher with a shortcut or from the system tray, then choose from a wide range of options: region, window, full screen, delayed, scrolling, or web page capture.", image: "Screenshots_demo/capture_launcher.png", alt: "Pinaura capture launcher screenshot" },
-        pin: { name: "Pin", hint: "Keep a screenshot visible beside your work.", title: "Keep context on top.", copy: "Pinned screenshots stay visible while you compare details, write a ticket, document a bug, or explain what changed.", image: "Screenshots_demo/pin_window.png", alt: "Pinned Pinaura screenshot window" },
-        ocr: { name: "OCR", hint: "Extract searchable text from local captures.", title: "Turn screenshot text into useful text.", copy: "Extract text or tables from captures so you can copy it, and find it again in the library later.", image: "Screenshots_demo/OCR_table.png", alt: "Pinaura OCR table screenshot" },
-        library: { name: "Library", hint: "Find screenshots by title, tag, and OCR text.", title: "Find the capture again.", copy: "Search local screenshots and recordings by name, tags, favorites, OCR text, and metadata instead of digging through folders.", image: "Screenshots_demo/library.png", alt: "Pinaura library screenshot" },
-        restore: { name: "Restore", hint: "Preview and reopen recent captures from the tray.", title: "Restore recent screenshots quickly.", copy: "Use tray restore previews to identify the right recent capture before reopening it, without guessing from filenames.", image: "Screenshots_demo/restore_feature.jpg", alt: "Pinaura restore screenshot preview" }
-      },
-      fr: {
-        capture: { name: "Capture", hint: "Démarrez depuis le lanceur compact.", title: "Choisissez la capture dont vous avez besoin.", copy: "Ouvrez le lanceur de capture avec un raccourci ou depuis la zone de notification, puis choisissez parmi une multitude d'options : région, fenêtre, plein écran, capture différée, défilement ou page Web.", image: "Screenshots_demo/capture_launcher.png", alt: "Capture d'écran du lanceur Pinaura" },
-        pin: { name: "Épingler", hint: "Gardez une capture visible à côté du travail.", title: "Gardez le contexte au premier plan.", copy: "Les captures épinglées restent visibles pendant que vous comparez, rédigez un ticket, documentez un bug ou expliquez un changement.", image: "Screenshots_demo/pin_window.png", alt: "Fenêtre de capture épinglée dans Pinaura" },
-        ocr: { name: "OCR", hint: "Extrayez le texte consultable des captures locales.", title: "Transformez le texte d'une capture en texte utile.", copy: "Extrayez du texte ou des tableaux des captures pour les copier et les retrouver plus tard dans la bibliothèque.", image: "Screenshots_demo/OCR_table.png", alt: "Table OCR dans Pinaura" },
-        library: { name: "Bibliothèque", hint: "Retrouvez par titre, tag et texte OCR.", title: "Retrouvez la capture plus tard.", copy: "Recherchez captures et enregistrements locaux par nom, tags, favoris, texte OCR et métadonnées au lieu de fouiller dans les dossiers.", image: "Screenshots_demo/library.png", alt: "Bibliothèque Pinaura" },
-        restore: { name: "Restaurer", hint: "Prévisualisez et rouvrez les captures récentes.", title: "Restaurez rapidement les captures récentes.", copy: "Les aperçus de restauration dans la zone de notification aident à identifier la bonne capture récente avant de la rouvrir.", image: "Screenshots_demo/restore_feature.jpg", alt: "Aperçu de restauration de capture Pinaura" }
-      }
-    };
-
+  "en": {
+    "pin": {
+      "name": "Pin",
+      "hint": "Keep your reference in sight.",
+      "title": "Keep your reference in sight.",
+      "copy": "Keep a checklist, a figure, or a reference above your other apps. Read and work without switching back and forth.",
+      "alt": "A fictional launch checklist pinned beside an announcement draft",
+      "image": "assets/card-pin.webp"
+    },
+    "capture": {
+      "name": "Capture",
+      "hint": "Capture just what you need.",
+      "title": "Capture just what you need.",
+      "copy": "Choose a region, a window, or your whole screen. Start with the useful part and keep it close.",
+      "alt": "The current Pinaura capture launcher beside a captured project checklist",
+      "image": "assets/card-capture.webp"
+    },
+    "annotate": {
+      "name": "Annotate",
+      "hint": "Show exactly what you mean.",
+      "title": "Show exactly what you mean.",
+      "copy": "Highlight a date, point to a detail, or add a short note. Make your screenshot explain itself.",
+      "alt": "A launch date highlighted in yellow with a blue arrow and the current annotation toolbar",
+      "image": "assets/card-annotate.webp"
+    },
+    "ocr": {
+      "name": "Copy text",
+      "hint": "Skip the retyping.",
+      "title": "Use the text inside your screenshots.",
+      "copy": "Select recognized text in your capture and paste it into your document. Turn a reference into something you can use.",
+      "alt": "Text selected inside a screenshot and pasted into a fictional announcement draft",
+      "image": "assets/card-ocr.webp"
+    },
+    "library": {
+      "name": "Library",
+      "hint": "Find it when you need it again.",
+      "title": "Find the capture again.",
+      "copy": "Search titles, tags, and recognized text in your local library. Bring the right reference back when you need it.",
+      "alt": "Pinaura library search for launch showing four matching fictional captures",
+      "image": "assets/card-library.webp"
+    }
+  },
+  "fr": {
+    "pin": {
+      "name": "Épingler",
+      "hint": "Gardez votre référence en vue.",
+      "title": "Gardez votre référence en vue.",
+      "copy": "Gardez une liste, un chiffre ou une référence au-dessus de vos applications. Lisez et travaillez sans changer de fenêtre.",
+      "alt": "Une liste de lancement fictive épinglée à côté du brouillon d’une annonce",
+      "image": "assets/card-pin.webp"
+    },
+    "capture": {
+      "name": "Capturer",
+      "hint": "Capturez juste ce qu’il faut.",
+      "title": "Capturez juste ce qu’il faut.",
+      "copy": "Choisissez une région, une fenêtre ou tout l’écran. Gardez la partie utile à portée de main.",
+      "alt": "Le lanceur actuel de Pinaura à côté d’une capture de liste de projet",
+      "image": "assets/card-capture.webp"
+    },
+    "annotate": {
+      "name": "Annoter",
+      "hint": "Montrez exactement ce que vous voulez dire.",
+      "title": "Montrez exactement ce que vous voulez dire.",
+      "copy": "Surlignez une date, pointez un détail ou ajoutez une note. Votre capture devient plus claire.",
+      "alt": "Une date de lancement surlignée en jaune avec une flèche bleue et la barre d’annotation actuelle",
+      "image": "assets/card-annotate.webp"
+    },
+    "ocr": {
+      "name": "Copier le texte",
+      "hint": "Évitez de tout retaper.",
+      "title": "Réutilisez le texte de vos captures.",
+      "copy": "Sélectionnez le texte reconnu dans une capture et collez-le dans votre document. Votre référence devient du contenu réutilisable.",
+      "alt": "Du texte sélectionné dans une capture puis collé dans le brouillon d’une annonce fictive",
+      "image": "assets/card-ocr.webp"
+    },
+    "library": {
+      "name": "Bibliothèque",
+      "hint": "Retrouvez la bonne capture.",
+      "title": "Retrouvez la bonne capture.",
+      "copy": "Recherchez les titres, les tags et le texte reconnu dans votre bibliothèque locale. Retrouvez votre référence au bon moment.",
+      "alt": "Une recherche de lancement dans Pinaura affiche quatre captures fictives correspondantes",
+      "image": "assets/card-library.webp"
+    }
+  }
+};
 
     const annotationDetails = {
       en: {
@@ -2277,7 +2348,7 @@
     });
 
     let currentLang = "en";
-    let currentTool = "capture";
+    let currentTool = "pin";
     let currentAnnotation = "lock";
 
     function setLang(lang) {
@@ -2380,6 +2451,6 @@
     } catch (_) {}
     setLang(initialLang);
   </script>
-  <script src="site.js"></script>
+  <script src="site.js?v=20260928-price"></script>
 </body>
 </html>
