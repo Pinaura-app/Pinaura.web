@@ -4,19 +4,14 @@ Object.assign(copy.en, {
   eyebrow: "A little more focus. A lot less switching.",
   heroTitle: "Keep the screenshot. Keep your focus.",
   heroCopy: "Capture the detail you need and keep it above your apps. Mark it up, copy its text, or record an explanation—all with Pinaura for Windows.",
-  storeCta: "Get Pinaura for Windows", watchDemo: "See it in action ↓",
+  storeCta: "Get Pinaura for Windows",
   priceShort: "See local price in Microsoft Store", purchaseShort: "One-time purchase. No subscription.",
   regionNote: "Price and availability vary by region. Microsoft Store shows your final price.",
-  workflowTitle: "Your reference. Right beside your work.", demoPlatform: "Pinaura on Windows",
-  stepCapture: "01 / Capture a detail", stepPin: "02 / Keep it on top", stepWork: "03 / Carry on working",
   pinTitle: "For the moments between windows.",
   pinCopy: "A number to check. Feedback to explain. A reference to keep close. Give the useful part of your screen a place beside your work.",
   pinCard1Title: "Keep the answer in sight.", pinCard1Copy: "Pin figures, instructions, or a reference beside your document. Read and work without switching back and forth.",
   pinCard2Title: "Show exactly what you mean.", pinCard2Copy: "Point to the problem, highlight the change, and add a short note. Copy your marked-up screenshot into the conversation.",
   pinCard3Title: "Skip the retyping.", pinCard3Copy: "Copy text or tables from a screenshot. Search recognized text in your local library when you need the capture again.",
-  mediaTitle: "Small tool. Useful every day.", mediaCopy: "Take a closer look at the real app. From the first capture to the final explanation, your tools stay close.",
-  moreTools: "Explore every annotation tool and setting",
-  recordingTitle: "Some things are easier to show.", recordingCopy: "Record a screen, window, or region to explain a problem or walk someone through a task. Add your microphone or camera when the explanation needs you.",
   trustTitle: "A place for your everyday references.", trustCopy: "Keep the information you need beside the work you are doing.",
   trust1: "Writing and studying: keep source material, formulas, and instructions beside your notes.",
   trust2: "Spreadsheets and reports: keep figures and reference tables visible while you work.",
@@ -36,19 +31,14 @@ Object.assign(copy.fr, {
   eyebrow: "Plus de concentration. Moins d’allers-retours.",
   heroTitle: "Gardez la capture. Gardez le fil.",
   heroCopy: "Capturez le détail utile et gardez-le au-dessus de vos applications. Annotez-le, copiez son texte ou enregistrez une explication avec Pinaura pour Windows.",
-  storeCta: "Obtenir Pinaura pour Windows", watchDemo: "Voir Pinaura en action ↓",
+  storeCta: "Obtenir Pinaura pour Windows",
   priceShort: "Voir le prix dans le Microsoft Store", purchaseShort: "Achat unique. Sans abonnement.",
   regionNote: "Le prix et la disponibilité varient selon la région. Le Microsoft Store indique le prix final.",
-  workflowTitle: "Votre référence. Juste à côté du travail.", demoPlatform: "Pinaura sur Windows",
-  stepCapture: "01 / Capturez un détail", stepPin: "02 / Gardez-le au premier plan", stepWork: "03 / Continuez votre travail",
   pinTitle: "Pour tout ce qui se passe entre deux fenêtres.",
   pinCopy: "Un chiffre à vérifier. Un retour à expliquer. Une référence à garder près de vous. Faites une place à l’information utile, juste à côté de votre travail.",
   pinCard1Title: "Gardez la réponse sous les yeux.", pinCard1Copy: "Épinglez des chiffres, des consignes ou une référence à côté de votre document. Lisez et travaillez sans changer de fenêtre sans arrêt.",
   pinCard2Title: "Montrez exactement ce que vous voulez dire.", pinCard2Copy: "Pointez le problème, surlignez le changement et ajoutez une note. Copiez la capture annotée dans la conversation.",
   pinCard3Title: "Évitez de tout retaper.", pinCard3Copy: "Copiez le texte ou les tableaux d’une capture. Retrouvez ensuite la capture grâce au texte reconnu dans votre bibliothèque locale.",
-  mediaTitle: "Un petit outil. Utile chaque jour.", mediaCopy: "Découvrez l’application en détail. De la première capture à l’explication finale, vos outils restent à portée de main.",
-  moreTools: "Explorer tous les outils d’annotation et les réglages",
-  recordingTitle: "Parfois, il suffit de montrer.", recordingCopy: "Enregistrez un écran, une fenêtre ou une région pour expliquer un problème ou montrer une tâche. Ajoutez votre microphone ou votre caméra au besoin.",
   trustTitle: "Une place pour vos références du quotidien.", trustCopy: "Gardez l’information utile à côté du travail en cours.",
   trust1: "Rédaction et études : gardez les sources, formules et consignes à côté de vos notes.",
   trust2: "Tableurs et rapports : gardez les chiffres et les tableaux de référence visibles.",
@@ -111,11 +101,77 @@ setLang = function(lang) {
 };
 setLang(currentLang);
 
-// Respect reduced motion. Native controls keep the demonstration usable either way.
-const demoVideo = document.querySelector('.workflow-video-shell video');
-if (demoVideo && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  demoVideo.play().catch(() => {});
-}
 document.querySelectorAll('img').forEach(image => {
   if (!image.closest('.nav')) { image.loading = 'lazy'; image.decoding = 'async'; }
 });
+
+// The clickable bounds come from the same Qt render as the pictured toolbar.
+const annotationDescriptions = {
+  normal: ["Move", "Move or resize the pinned screenshot.", "Déplacer", "Déplacez ou redimensionnez la capture épinglée."],
+  lock: ["Lock", "Prevent the pinned screenshot from moving while you annotate.", "Verrouiller", "Immobilisez la capture épinglée pendant que vous l’annotez."],
+  clear_annotations: ["Clear annotations", "Remove all markup from the screenshot.", "Effacer les annotations", "Supprimez toutes les annotations de la capture."],
+  highlight: ["Highlighter", "Emphasize text or figures while keeping them readable.", "Surligneur", "Faites ressortir le texte ou les chiffres tout en les gardant lisibles."],
+  draw: ["Pen", "Draw freehand on the screenshot.", "Crayon", "Dessinez à main levée sur la capture."],
+  erase: ["Eraser", "Remove individual marks.", "Gomme", "Effacez des annotations une à une."],
+  line: ["Line", "Draw a straight line between two points.", "Ligne", "Tracez une ligne droite entre deux points."],
+  arrow: ["Arrow", "Point to a specific detail.", "Flèche", "Pointez un détail précis."],
+  rectangle: ["Rectangle", "Draw a box around a detail.", "Rectangle", "Encadrez un détail."],
+  ellipse: ["Ellipse", "Circle an area of the screenshot.", "Ellipse", "Entourez une zone de la capture."],
+  text: ["Text", "Add a label directly to the screenshot.", "Texte", "Ajoutez un libellé directement sur la capture."],
+  callout: ["Callout", "Attach a note to the detail it describes.", "Bulle", "Reliez une note au détail qu’elle décrit."],
+  number: ["Numbered steps", "Mark the order of actions in a walkthrough.", "Étapes numérotées", "Indiquez l’ordre des actions dans un guide."],
+  eyedropper: ["Eyedropper", "Use a color sampled from the screenshot.", "Pipette", "Prélevez une couleur dans la capture."],
+  blur: ["Redact", "Pixelate a detail or cover it with a solid color.", "Masquer", "Pixellisez un détail ou recouvrez-le d’une couleur unie."],
+  crop: ["Crop", "Trim the screenshot to the area you need.", "Recadrer", "Recadrez la capture sur la zone utile."],
+  stitch: ["Stitch", "Extend the screenshot with another capture.", "Assembler", "Agrandissez la capture en y ajoutant une autre image."],
+  retake_larger: ["Retake", "Capture a larger area around the existing screenshot.", "Reprendre", "Capturez une zone plus grande autour de la capture existante."],
+  quick_ocr: ["Recognize text", "Select and copy text or review a table from the screenshot.", "Reconnaître le texte", "Sélectionnez et copiez du texte ou révisez un tableau extrait de la capture."],
+  edit_screenshot_text: ["Edit screenshot text", "Replace text within the screenshot.", "Modifier le texte", "Remplacez du texte dans la capture."],
+  simplify_screenshot: ["Simplify screenshot", "Cover distracting details with clean shapes.", "Simplifier la capture", "Recouvrez les détails superflus avec des formes simples."],
+  drag_share: ["Drag to share", "Drag the finished screenshot into another app.", "Glisser pour partager", "Glissez la capture terminée dans une autre application."],
+};
+
+const annotationTarget = document.querySelector(".annotation-bar-target");
+if (annotationTarget && typeof annotationToolbar !== "undefined") {
+  const annotationName = document.getElementById("annotation-name");
+  const annotationDescription = document.getElementById("annotation-description");
+  let activeAnnotation = "arrow";
+  const {width, height, bounds} = annotationToolbar;
+  const {style} = annotationTarget;
+  style.aspectRatio = `${width} / ${height}`;
+  const annotationButtons = new Map();
+  for (const [key, [x, y, w, h]] of Object.entries(bounds)) {
+    if (!annotationDescriptions[key]) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "annotation-hotspot";
+    Object.assign(button.style, {
+      left: `${x / width * 100}%`, top: `${y / height * 100}%`,
+      width: `${w / width * 100}%`, height: `${h / height * 100}%`,
+    });
+    const select = () => {
+      if (activeAnnotation === key) return;
+      activeAnnotation = key;
+      syncAnnotationTools();
+    };
+    button.addEventListener("pointerenter", select);
+    button.addEventListener("focus", select);
+    button.addEventListener("click", select);
+    annotationTarget.append(button);
+    annotationButtons.set(key, button);
+  }
+
+  function syncAnnotationTools() {
+    const offset = currentLang === "fr" ? 2 : 0;
+    for (const [key, button] of annotationButtons) {
+      button.setAttribute("aria-label", annotationDescriptions[key][offset]);
+      button.setAttribute("aria-pressed", String(key === activeAnnotation));
+    }
+    const selected = annotationDescriptions[activeAnnotation];
+    annotationName.textContent = selected[offset];
+    annotationDescription.textContent = selected[offset + 1];
+  }
+
+  document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", syncAnnotationTools));
+  syncAnnotationTools();
+}
