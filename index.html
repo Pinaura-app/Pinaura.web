@@ -1201,8 +1201,8 @@
 
     .annotation-bar-target {
       position: relative;
-      width: min(100%, 820px);
-      min-width: 730px;
+      width: min(100%, 620px);
+      min-width: 500px;
       margin-inline: auto;
     }
 
@@ -1231,8 +1231,7 @@
     }
 
     .annotation-heading p,
-    .annotation-description,
-    .capture-preferences {
+    .annotation-description {
       margin: 8px 0 0;
       color: var(--muted);
       line-height: 1.55;
@@ -1241,15 +1240,19 @@
     .annotation-description { min-height: 3.2em; }
     .annotation-description strong { color: var(--ink); margin-inline-end: 8px; }
 
-    .capture-customization {
-      margin-top: 24px;
-      padding: 18px 4px 3px;
+    .annotation-detail-shot {
+      margin: 0;
+      overflow-x: auto;
     }
 
-    .capture-customization h3 {
-      margin: 0;
-      font-size: 23px;
-      letter-spacing: -.02em;
+    .annotation-detail-shot img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .annotation-detail-shot img[data-wide] {
+      min-width: 540px;
     }
 
     .mini-shot {
@@ -1883,13 +1886,13 @@
       <section class="recording-showcase" aria-labelledby="recording-demo-title">
         <div class="recording-copy">
           <h3 id="recording-demo-title" data-i18n="recordingTitle">Record and edit on Windows</h3>
-          <p data-i18n="recordingCopy">Record a region, window, or screen with system audio, a microphone, or an optional camera overlay. Then trim or combine clips on the timeline and save a new MP4.</p>
+          <p data-i18n="recordingCopy">Record a region, window, or screen with optional system audio, microphone, and camera. Pause or retake from the recording bar, then open the saved clip in the editor to trim it or combine it with other clips.</p>
         </div>
         <figure class="recording-shot">
-          <video muted playsinline controls preload="none" poster="assets/pinaura-record-edit-poster.jpg" aria-labelledby="recording-demo-title">
-            <source src="assets/pinaura-record-edit.mp4" type="video/mp4">
-            <track kind="captions" src="assets/pinaura-record-edit.en.vtt" srclang="en" label="English">
-            <track kind="captions" src="assets/pinaura-record-edit.fr.vtt" srclang="fr" label="Français">
+          <video muted playsinline controls preload="none" poster="assets/pinaura-record-edit-poster.jpg?v=recording-controls" aria-labelledby="recording-demo-title">
+            <source src="assets/pinaura-record-edit.mp4?v=recording-controls" type="video/mp4">
+            <track kind="captions" src="assets/pinaura-record-edit.en.vtt?v=recording-controls" srclang="en" label="English">
+            <track kind="captions" src="assets/pinaura-record-edit.fr.vtt?v=recording-controls" srclang="fr" label="Français">
           </video>
         </figure>
       </section>
@@ -1898,22 +1901,21 @@
         <div class="annotation-explorer">
           <div class="annotation-heading">
             <h3 data-i18n="annotationExplorerTitle">Annotate a pinned screenshot</h3>
-            <p id="annotation-instructions" data-i18n="annotationInstructions">Hover over or select an icon to see what it does. Swipe across the toolbar to see more tools on a small screen.</p>
+            <p id="annotation-instructions" data-i18n="annotationInstructions">Select a control to see what it does. On a small screen, swipe across the toolbar to reach the other controls.</p>
           </div>
           <div class="annotation-bar-shot">
             <div class="annotation-bar-target" role="group" aria-labelledby="annotation-instructions">
-              <img src="Screenshots_demo/annotation_bar.png?v=interactive-1" data-i18n-alt="annotationAlt" alt="Pinaura annotation toolbar" width="766" height="38" loading="lazy" decoding="async">
+              <img src="Screenshots_demo/annotation_bar.png?v=compact-toolbar" data-i18n-alt="annotationAlt" alt="Pinaura’s compact annotation toolbar" width="572" height="38" loading="lazy" decoding="async">
             </div>
           </div>
           <p class="annotation-description" aria-live="polite" aria-atomic="true">
             <strong id="annotation-name"></strong><span id="annotation-description"></span>
           </p>
+          <figure class="annotation-detail-shot" id="annotation-detail-shot" hidden>
+            <img alt="" decoding="async">
+          </figure>
         </div>
       </details>
-      <section class="capture-customization" aria-labelledby="capture-customization-title">
-        <h3 id="capture-customization-title" data-i18n="capturePreferencesTitle">Customize the capture workflow</h3>
-        <p class="capture-preferences" data-i18n="capturePreferences">Set your own shortcuts, choose which tools appear in the toolbar, and pick where your captures are saved.</p>
-      </section>
     </section>
 
     <section class="wrap section trust" id="privacy">
@@ -2003,15 +2005,13 @@
     </div>
   </footer>
 
-  <script src="annotation-toolbar-data.js?v=interactive-1"></script>
+    <script src="annotation-toolbar-data.js?v=compact-toolbar"></script>
   <script>
     const copy = {
       en: {
         moreTools: "Explore the annotation toolbar",
-        capturePreferencesTitle: "Customize the capture workflow",
-        capturePreferences: "Set your own shortcuts, choose which tools appear in the toolbar, and pick where your captures are saved.",
-        annotationInstructions: "Hover over or select an icon to see what it does. Swipe across the toolbar to see more tools on a small screen.",
-        annotationAlt: "Pinaura annotation toolbar",
+        annotationInstructions: "Select a control to see what it does. On a small screen, swipe across the toolbar to reach the other controls.",
+        annotationAlt: "Pinaura’s compact annotation toolbar",
         pageTitle: "Pinaura - The most practical capture tool.",
         navPin: "Pin", navFeatures: "Features", navPrivacy: "Privacy", navSupport: "Support", navFaq: "FAQ", navPricing: "Pricing",
         copyright: "© 2026 Pinaura. All rights reserved.",
@@ -2041,7 +2041,7 @@
         privacyTitle: "Local-only privacy.", privacyCopy1: "Screenshots, recordings, OCR text, thumbnails, and metadata stay on your computer so the library can search and display captures.",
         privacyCopy2: "Content leaves your computer only when you choose to copy, export, open, or share it with another app or service.",
         privacyLink: "Privacy policy",
-        recordingTitle: "Record and edit on Windows", recordingCopy: "Record a region, window, or screen with system audio, a microphone, or an optional camera overlay. Then trim or combine clips on the timeline and save a new MP4.", annotationExplorerTitle: "Annotate a pinned screenshot",
+        recordingTitle: "Record and edit on Windows", recordingCopy: "Record a region, window, or screen with optional system audio, microphone, and camera. Pause or retake from the recording bar, then open the saved clip in the editor to trim it or combine it with other clips.", annotationExplorerTitle: "Annotate a pinned screenshot",
 
         faqTitle: "Frequently asked questions.", faqIntro: "A few useful things to know before making Pinaura part of your workflow.",
         faqDifferentQ: "How is Pinaura different from other screenshot tools?", faqDifferentA: "Most screenshot tools make you juggle windows or open a clunky editor just to mark something up before sharing it. Pinaura puts each new screenshot in a lightweight floating window above your work, so you can annotate, compare, copy, or share it immediately without losing context.",
@@ -2055,10 +2055,8 @@
       },
       fr: {
         moreTools: "Explorez la barre d’annotation",
-        capturePreferencesTitle: "Personnalisez vos captures",
-        capturePreferences: "Choisissez vos raccourcis, les outils qui figurent dans la barre d’annotation et le dossier où enregistrer vos captures.",
-        annotationInstructions: "Survolez ou sélectionnez une icône pour découvrir sa fonction. Sur un petit écran, faites défiler la barre horizontalement.",
-        annotationAlt: "Barre d’annotation de Pinaura",
+        annotationInstructions: "Sélectionnez une commande pour découvrir sa fonction. Sur un petit écran, faites défiler la barre horizontalement pour accéder aux autres commandes.",
+        annotationAlt: "Barre d’annotation compacte de Pinaura",
         pageTitle: "Pinaura - L'outil de capture le plus pratique",
         navPin: "Épingler", navFeatures: "Fonctions", navPrivacy: "Confidentialité", navSupport: "Soutien", navFaq: "FAQ", navPricing: "Prix",
         copyright: "© 2026 Pinaura. Tous droits réservés.",
@@ -2088,7 +2086,7 @@
         privacyTitle: "Confidentialité locale.", privacyCopy1: "Les captures, enregistrements, texte OCR, miniatures et métadonnées restent sur votre ordinateur pour que la bibliothèque puisse les afficher et les rechercher.",
         privacyCopy2: "Le contenu quitte votre ordinateur seulement lorsque vous choisissez de le copier, l'exporter, l'ouvrir ou le partager avec une autre application ou un autre service.",
         privacyLink: "Politique de confidentialité",
-        recordingTitle: "Enregistrez et montez vos vidéos sur Windows", recordingCopy: "Enregistrez une région, une fenêtre ou un écran avec le son du système, un micro ou une incrustation de la caméra. Coupez ou combinez ensuite vos clips dans la ligne du temps et enregistrez un nouveau MP4.", annotationExplorerTitle: "Annotez une capture épinglée",
+        recordingTitle: "Enregistrez et montez vos vidéos sur Windows", recordingCopy: "Enregistrez une région, une fenêtre ou un écran avec le son du système, le micro et la caméra selon vos besoins. Mettez en pause ou recommencez depuis la barre d’enregistrement, puis ouvrez la vidéo dans l’éditeur pour la raccourcir ou l’assembler avec d’autres clips.", annotationExplorerTitle: "Annotez une capture épinglée",
 
         faqTitle: "Questions fréquentes.", faqIntro: "Quelques réponses utiles avant d'intégrer Pinaura à votre façon de travailler.",
         faqDifferentQ: "Qu'est-ce qui distingue Pinaura des autres outils de capture d'écran ?", faqDifferentA: "La plupart des outils de capture vous obligent à jongler entre plusieurs fenêtres ou à ouvrir un éditeur lourd simplement pour annoter une image avant de la partager. Pinaura affiche chaque nouvelle capture dans une fenêtre flottante légère au-dessus de votre travail : vous pouvez l'annoter, la comparer, la copier ou la partager immédiatement, sans perdre le fil.",
@@ -2116,14 +2114,14 @@
       "title": "Capture just what you need.",
       "copy": "Choose a region, window, or whole screen. The launcher also has scrolling, full-page web, and timed capture.",
       "alt": "The Pinaura capture launcher beside a fictional project brief",
-      "image": "assets/card-capture.webp?v=explorer-1"
+      "image": "assets/card-capture.webp?v=compact-toolbar"
     },
     "annotate": {
       "name": "Annotate",
       "title": "Show exactly what you mean.",
-      "copy": "Highlight a detail, point to it with an arrow, or add a note before sharing the screenshot.",
-      "alt": "A pinned checklist with its launch date highlighted and the annotation toolbar visible",
-      "image": "assets/card-annotate.webp?v=explorer-1"
+      "copy": "Highlight, draw, or frame details on the compact toolbar. Open All tools for arrows, notes, redaction, and more.",
+      "alt": "A pinned checklist with its launch date highlighted and the compact annotation toolbar underneath",
+      "image": "assets/card-annotate.webp?v=compact-toolbar"
     },
     "ocr": {
       "name": "Text & tables",
@@ -2137,7 +2135,7 @@
       "title": "Find the capture again.",
       "copy": "Search by title, tag, or text in a capture. Reopen a reference, compare two screenshots, or find a recording to edit.",
       "alt": "The Pinaura Library showing four results for the search launch",
-      "image": "assets/card-library.webp?v=explorer-1"
+      "image": "assets/card-library.webp?v=compact-toolbar"
     }
   },
   "fr": {
@@ -2153,14 +2151,14 @@
       "title": "Capturez juste ce qu’il faut.",
       "copy": "Choisissez une région, une fenêtre ou un écran entier. Le lanceur offre aussi la capture défilante, de page Web complète et avec délai.",
       "alt": "Le lanceur de capture Pinaura à côté d’une fiche de projet fictive",
-      "image": "assets/card-capture.webp?v=explorer-1"
+      "image": "assets/card-capture.webp?v=compact-toolbar"
     },
     "annotate": {
       "name": "Annoter",
       "title": "Attirez l’attention sur le bon détail.",
-      "copy": "Surlignez un passage, pointez-le avec une flèche ou ajoutez une note. Enregistrez ou partagez la capture annotée.",
-      "alt": "Une liste épinglée avec sa date de lancement surlignée et la barre d’annotation visible",
-      "image": "assets/card-annotate.webp?v=explorer-1"
+      "copy": "Surlignez, dessinez ou encadrez un détail depuis la barre compacte. Ouvrez Tous les outils pour ajouter des flèches, des notes ou masquer une zone.",
+      "alt": "Une liste épinglée avec sa date de lancement surlignée et la barre d’annotation compacte en dessous",
+      "image": "assets/card-annotate.webp?v=compact-toolbar"
     },
     "ocr": {
       "name": "Texte et tableaux",
@@ -2174,7 +2172,7 @@
       "title": "Retrouvez la bonne capture.",
       "copy": "Recherchez les titres, les étiquettes et le texte reconnu. Rouvrez une capture épinglée, comparez deux captures ou retrouvez un enregistrement à monter.",
       "alt": "La bibliothèque Pinaura affiche quatre résultats pour la recherche launch",
-      "image": "assets/card-library.webp?v=explorer-1"
+      "image": "assets/card-library.webp?v=compact-toolbar"
     }
   }
 };
@@ -2299,6 +2297,6 @@
     } catch (_) {}
     setLang(initialLang);
   </script>
-  <script src="site.js?v=20261125-toolbar"></script>
+  <script src="site.js?v=compact-toolbar"></script>
 </body>
 </html>

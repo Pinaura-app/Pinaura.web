@@ -107,35 +107,31 @@ document.querySelectorAll('img').forEach(image => {
 
 // The clickable bounds come from the same Qt render as the pictured toolbar.
 const annotationDescriptions = {
-  normal: ["Move", "Move or resize the pinned screenshot.", "Déplacer", "Déplacez ou redimensionnez la capture épinglée."],
-  lock: ["Lock", "Prevent the pinned screenshot from moving while you annotate.", "Verrouiller", "Immobilisez la capture épinglée pendant que vous l’annotez."],
+  copy: ["Copy", "Copy the screenshot with its annotations. Drag from Copy to share it with another app.", "Copier", "Copiez la capture avec ses annotations. Faites-la glisser depuis Copier pour la partager dans une autre application."],
+  lock: ["Lock", "Keep the pinned screenshot from moving.", "Verrouiller", "Empêchez la capture épinglée de se déplacer."],
+  normal: ["Select", "Select an annotation to adjust it, or move the unlocked screenshot.", "Sélectionner", "Sélectionnez une annotation pour l’ajuster ou déplacez la capture déverrouillée."],
   clear_annotations: ["Clear annotations", "Remove all markup from the screenshot.", "Effacer les annotations", "Supprimez toutes les annotations de la capture."],
   highlight: ["Highlighter", "Emphasize text or figures while keeping them readable.", "Surligneur", "Faites ressortir le texte ou les chiffres tout en les gardant lisibles."],
   draw: ["Pen", "Draw freehand on the screenshot.", "Crayon", "Dessinez à main levée sur la capture."],
-  erase: ["Eraser", "Remove individual marks.", "Gomme", "Effacez des annotations une à une."],
-  line: ["Line", "Draw a straight line between two points.", "Ligne", "Tracez une ligne droite entre deux points."],
-  arrow: ["Arrow", "Point to a specific detail.", "Flèche", "Pointez un détail précis."],
   rectangle: ["Rectangle", "Draw a box around a detail.", "Rectangle", "Encadrez un détail."],
-  ellipse: ["Ellipse", "Circle an area of the screenshot.", "Ellipse", "Entourez une zone de la capture."],
-  text: ["Text", "Add a label directly to the screenshot.", "Texte", "Ajoutez un libellé directement sur la capture."],
-  callout: ["Callout", "Attach a note to the detail it describes.", "Bulle", "Reliez une note au détail qu’elle décrit."],
-  number: ["Numbered steps", "Mark the order of actions in a walkthrough.", "Étapes numérotées", "Indiquez l’ordre des actions dans un guide."],
-  eyedropper: ["Eyedropper", "Use a color sampled from the screenshot.", "Pipette", "Prélevez une couleur dans la capture."],
-  blur: ["Redact", "Pixelate a detail or cover it with a solid color.", "Masquer", "Pixellisez un détail ou recouvrez-le d’une couleur unie."],
-  crop: ["Crop", "Trim the screenshot to the area you need.", "Recadrer", "Recadrez la capture sur la zone utile."],
-  stitch: ["Stitch", "Extend the screenshot with another capture.", "Assembler", "Agrandissez la capture en y ajoutant une autre image."],
-  retake_larger: ["Retake", "Capture a larger area around the existing screenshot.", "Reprendre", "Capturez une zone plus grande autour de la capture existante."],
-  quick_ocr: ["Recognize text", "Select and copy text or review a table from the screenshot.", "Reconnaître le texte", "Sélectionnez et copiez du texte ou révisez un tableau extrait de la capture."],
-  edit_screenshot_text: ["Edit screenshot text", "Replace text within the screenshot.", "Modifier le texte", "Remplacez du texte dans la capture."],
-  simplify_screenshot: ["Simplify screenshot", "Cover distracting details with clean shapes.", "Simplifier la capture", "Recouvrez les détails superflus avec des formes simples."],
-  drag_share: ["Drag to share", "Drag the finished screenshot into another app.", "Glisser pour partager", "Glissez la capture terminée dans une autre application."],
+  toolOptions: ["Tool options", "Set the color and size of the selected tool.", "Options de l’outil", "Réglez la couleur et la taille de l’outil sélectionné."],
+  allTools: ["All tools", "Open more annotation tools or customize which ones appear on the toolbar.", "Tous les outils", "Accédez aux autres outils d’annotation ou choisissez ceux à afficher dans la barre."],
+  done: ["Done", "Close the annotation controls and return to the pinned screenshot.", "Terminé", "Fermez les commandes d’annotation et revenez à la capture épinglée."],
+};
+
+const annotationPreviews = {
+  toolOptions: ["annotation-tool-options.webp", 233, 71, "Pen color swatches and size slider", "Couleurs et curseur de taille du crayon"],
+  allTools: ["annotation-all-tools.webp", 732, 492, "All tools menu with the pen’s color and size controls expanded", "Menu Tous les outils avec les réglages de couleur et de taille du crayon ouverts"],
 };
 
 const annotationTarget = document.querySelector(".annotation-bar-target");
 if (annotationTarget && typeof annotationToolbar !== "undefined") {
   const annotationName = document.getElementById("annotation-name");
   const annotationDescription = document.getElementById("annotation-description");
-  let activeAnnotation = "arrow";
+  const annotationPreview = document.getElementById("annotation-detail-shot");
+  const previewImage = annotationPreview.querySelector("img");
+  previewImage.loading = "eager";
+  let activeAnnotation = "draw";
   const {width, height, bounds} = annotationToolbar;
   const {style} = annotationTarget;
   style.aspectRatio = `${width} / ${height}`;
@@ -170,6 +166,17 @@ if (annotationTarget && typeof annotationToolbar !== "undefined") {
     const selected = annotationDescriptions[activeAnnotation];
     annotationName.textContent = selected[offset];
     annotationDescription.textContent = selected[offset + 1];
+    const preview = annotationPreviews[activeAnnotation];
+    annotationPreview.hidden = !preview;
+    if (preview) {
+      const [file, width, height, english, french] = preview;
+      const source = `assets/${file}`;
+      if (previewImage.getAttribute("src") !== source) previewImage.src = source;
+      previewImage.width = width;
+      previewImage.height = height;
+      previewImage.alt = currentLang === "fr" ? french : english;
+      previewImage.toggleAttribute("data-wide", activeAnnotation === "allTools");
+    }
   }
 
   document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", syncAnnotationTools));

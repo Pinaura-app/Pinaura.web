@@ -1,16 +1,22 @@
 WEBVTT
 
-00:00.000 --> 00:02.200
-Turn a screen recording into a shorter walkthrough.
+00:00.000 --> 00:03.000
+Choose your audio and camera options, then start recording.
 
-00:02.200 --> 00:05.700
-Record a region with audio and on-screen annotation tools.
+00:03.000 --> 00:05.800
+Annotate as you go. Retake, pause, and stop from the recording bar.
 
-00:05.700 --> 00:08.560
+00:05.800 --> 00:07.800
+Resume when you're ready.
+
+00:07.800 --> 00:09.800
+Open the saved recording in the editor.
+
+00:09.800 --> 00:12.660
 Open the recording and find the cut on the timeline.
 
-00:08.560 --> 00:10.960
+00:12.660 --> 00:15.060
 Split the clip at the playhead.
 
-00:10.960 --> 00:14.860
+00:15.060 --> 00:18.960
 Remove the extra section and choose Save copy.
