@@ -1,16 +1,25 @@
 WEBVTT
 
-00:00.000 --> 00:02.010
+00:00.000 --> 00:01.550
 Click the Pinaura tray icon
 
-00:02.010 --> 00:05.220
+00:01.550 --> 00:04.480
 Capture the invoice details
 
-00:05.220 --> 00:09.410
+00:04.480 --> 00:07.520
 Open Excel. The invoice stays pinned.
 
-00:09.410 --> 00:13.805
-Enter the invoice with the source in view
+00:07.520 --> 00:09.795
+Enter the supplier and invoice number
 
-00:13.805 --> 00:16.255
-Check the total without switching windows
+00:09.795 --> 00:12.955
+Highlight the total on the pinned invoice
+
+00:12.955 --> 00:14.485
+Right-click Copy text to start OCR
+
+00:14.485 --> 00:16.305
+Click the detected amount to copy it
+
+00:16.305 --> 00:19.625
+Paste the amount directly into Excel

@@ -1,16 +1,25 @@
 WEBVTT
 
-00:00.000 --> 00:02.010
+00:00.000 --> 00:01.550
 Cliquez sur l’icône Pinaura dans la zone de notification.
 
-00:02.010 --> 00:05.220
+00:01.550 --> 00:04.480
 Cadrez le fournisseur, le numéro de facture et le total.
 
-00:05.220 --> 00:09.410
+00:04.480 --> 00:07.520
 Ouvrez Excel. La facture reste épinglée.
 
-00:09.410 --> 00:13.805
-Saisissez les données avec la facture sous les yeux.
+00:07.520 --> 00:09.795
+Saisissez le fournisseur et le numéro de facture.
 
-00:13.805 --> 00:16.255
-Vérifiez le total sans changer de fenêtre.
+00:09.795 --> 00:12.955
+Surlignez le total sur la facture épinglée.
+
+00:12.955 --> 00:14.485
+Faites un clic droit sur Copier le texte pour lancer l’OCR.
+
+00:14.485 --> 00:16.305
+Cliquez sur le montant détecté pour le copier.
+
+00:16.305 --> 00:19.625
+Collez le montant directement dans Excel.
