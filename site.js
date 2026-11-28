@@ -102,7 +102,10 @@ setLang = function(lang) {
 setLang(currentLang);
 
 document.querySelectorAll('img').forEach(image => {
-  if (!image.closest('.nav')) { image.loading = 'lazy'; image.decoding = 'async'; }
+  if (!image.closest('.nav')) {
+    if (!image.hasAttribute('loading')) image.loading = 'lazy';
+    image.decoding = 'async';
+  }
 });
 
 // Menu groups, labels, and glyphs are exported from the Windows app.

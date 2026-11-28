@@ -1654,7 +1654,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="site.css?v=annotation-menu">
+  <link rel="stylesheet" href="site.css?v=store-badge">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1684,8 +1684,8 @@
         <h1 data-i18n="heroTitle">Keep the screenshot. Keep your focus.</h1>
         <p class="hero-copy" data-i18n="heroCopy">Capture the detail you need and keep it above your apps. Mark it up, copy its text, or record an explanation—all with Pinaura for Windows.</p>
         <div class="actions">
-          <a class="button store-cta" data-store-link href="https://apps.microsoft.com/detail/9mwc18hxhgcz" target="_self" aria-label="View Pinaura in Microsoft Store">
-            <span data-i18n="storeCta">Get Pinaura for Windows</span><span aria-hidden="true">↗</span>
+          <a class="official-store-badge" href="https://apps.microsoft.com/detail/9mwc18hxhgcz?mode=full">
+            <img data-store-badge src="https://get.microsoft.com/images/en-us%20light.svg" alt="View Pinaura in Microsoft Store" loading="eager">
           </a>
           <a class="button demo-cta" href="#workflow-demo" data-i18n="watchDemo">Watch the demo</a>
         </div>
@@ -2088,11 +2088,11 @@
       });
       document.querySelectorAll("[data-store-badge]").forEach((image) => {
         image.src = lang === "fr"
-          ? "https://get.microsoft.com/images/fr%20dark.svg"
-          : "https://get.microsoft.com/images/en-us%20dark.svg";
+          ? "https://get.microsoft.com/images/fr%20light.svg"
+          : "https://get.microsoft.com/images/en-us%20light.svg";
         image.alt = lang === "fr"
-          ? "Obtenir dans le Microsoft Store"
-          : "Get it from Microsoft Store";
+          ? "Voir Pinaura dans le Microsoft Store"
+          : "View Pinaura in Microsoft Store";
       });
       document.querySelectorAll("[data-i18n]").forEach((node) => {
         const key = node.getAttribute("data-i18n");
@@ -2183,6 +2183,6 @@
     } catch (_) {}
     setLang(initialLang);
   </script>
-  <script src="site.js?v=annotation-menu"></script>
+  <script src="site.js?v=store-badge"></script>
 </body>
 </html>
