@@ -1031,14 +1031,6 @@
       line-height: 1.55;
     }
 
-    .tool-detail a {
-      grid-column: 2;
-      justify-self: start;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      color: var(--primary);
-    }
-
     .tool-shot { margin: 0; }
 
     .tool-shot img {
@@ -1122,7 +1114,6 @@
       .tool-list button:nth-child(n+4) { grid-column: span 3; }
       .tool-stage { padding: 12px; }
       .tool-detail { grid-template-columns: minmax(0, 1fr); gap: 7px; margin-bottom: 14px; }
-      .tool-detail a { grid-column: 1; }
     }
 
     @media (max-width: 400px) {
@@ -1169,90 +1160,6 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       object-fit: contain;
-    }
-
-    .annotation-explorer {
-      margin-top: 18px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: var(--surface);
-      box-shadow: 0 14px 45px rgba(20, 26, 33, .06);
-      padding: 22px;
-    }
-
-    .annotation-heading {
-      margin-bottom: 16px;
-    }
-
-    .annotation-heading h3 {
-      margin: 0;
-      font-size: 26px;
-      letter-spacing: -0.02em;
-    }
-
-    .annotation-bar-shot {
-      overflow-x: auto;
-      overscroll-behavior-inline: contain;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-2);
-      padding: 18px;
-    }
-
-    .annotation-bar-target {
-      position: relative;
-      width: min(100%, 620px);
-      min-width: 500px;
-      margin-inline: auto;
-    }
-
-    .annotation-bar-target img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .annotation-hotspot {
-      position: absolute;
-      appearance: none;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .annotation-hotspot:hover,
-    .annotation-hotspot:focus-visible,
-    .annotation-hotspot[aria-pressed="true"] {
-      border-color: var(--primary);
-      background: rgba(76, 141, 255, .16);
-      outline-offset: 1px;
-    }
-
-    .annotation-heading p,
-    .annotation-description {
-      margin: 8px 0 0;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .annotation-description { min-height: 3.2em; }
-    .annotation-description strong { color: var(--ink); margin-inline-end: 8px; }
-
-    .annotation-detail-shot {
-      margin: 0;
-      overflow-x: auto;
-    }
-
-    .annotation-detail-shot img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-    }
-
-    .annotation-detail-shot img[data-wide] {
-      min-width: 540px;
     }
 
     .mini-shot {
@@ -1577,11 +1484,8 @@
       .feature { min-height: 0; padding: 21px; }
       .video-frame { min-height: 230px; }
       .nav-right { gap: 10px; }
-      .recording-copy h3,
-      .annotation-heading h3 { font-size: 23px; }
-      .recording-showcase,
-      .annotation-explorer { padding: 14px; }
-      .annotation-bar-shot { padding: 12px; }
+      .recording-copy h3 { font-size: 23px; }
+      .recording-showcase { padding: 14px; }
       .trust-card { padding: 22px; }
       .trust-card h2 { font-size: 30px; }
       .audience-card { min-height: 0; padding: 22px; }
@@ -1750,7 +1654,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="site.css?v=20261125-explorer">
+  <link rel="stylesheet" href="site.css?v=annotation-menu">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1860,9 +1764,8 @@
           <div class="tool-detail">
             <h3 id="tool-title">Keep your reference in sight.</h3>
             <p id="tool-copy">Pin a checklist, a figure, or a screenshot above your other apps so it stays visible while you work.</p>
-            <a id="tool-annotation-link" href="#annotation-toolbar" data-i18n="moreTools" hidden>Explore the annotation toolbar</a>
           </div>
-          <figure class="tool-shot">
+          <figure class="tool-shot" id="tool-shot">
             <img id="tool-image" loading="lazy" decoding="async" src="assets/card-pin.webp?v=explorer-1" width="1600" height="921" alt="A launch checklist pinned beside a fictional announcement draft">
             <figcaption>
               <button type="button" class="tool-enlarge" id="tool-enlarge" aria-haspopup="dialog">
@@ -1870,6 +1773,17 @@
               </button>
             </figcaption>
           </figure>
+          <section class="annotation-explorer" id="annotation-toolbar" aria-labelledby="annotation-title" hidden>
+            <h4 id="annotation-title" data-i18n="annotationTitle">All tools</h4>
+            <p id="annotation-instructions" data-i18n="annotationInstructions">Hover, tap, or focus a tool to see what it does.</p>
+            <div class="annotation-demo">
+              <div class="annotation-description" aria-live="polite" aria-atomic="true">
+                <strong id="annotation-name"></strong>
+                <p id="annotation-description"></p>
+              </div>
+              <div class="annotation-menu" id="annotation-menu" aria-describedby="annotation-instructions"></div>
+            </div>
+          </section>
         </div>
       </div>
       <dialog class="tool-preview-dialog" id="tool-preview-dialog" aria-labelledby="tool-preview-title">
@@ -1896,26 +1810,6 @@
           </video>
         </figure>
       </section>
-      <details class="more-tools" id="annotation-toolbar">
-        <summary data-i18n="moreTools">Explore the annotation toolbar</summary>
-        <div class="annotation-explorer">
-          <div class="annotation-heading">
-            <h3 data-i18n="annotationExplorerTitle">Annotate a pinned screenshot</h3>
-            <p id="annotation-instructions" data-i18n="annotationInstructions">Select a control to see what it does. On a small screen, swipe across the toolbar to reach the other controls.</p>
-          </div>
-          <div class="annotation-bar-shot">
-            <div class="annotation-bar-target" role="group" aria-labelledby="annotation-instructions">
-              <img src="Screenshots_demo/annotation_bar.png?v=compact-toolbar" data-i18n-alt="annotationAlt" alt="Pinaura’s compact annotation toolbar" width="572" height="38" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <p class="annotation-description" aria-live="polite" aria-atomic="true">
-            <strong id="annotation-name"></strong><span id="annotation-description"></span>
-          </p>
-          <figure class="annotation-detail-shot" id="annotation-detail-shot" hidden>
-            <img alt="" decoding="async">
-          </figure>
-        </div>
-      </details>
     </section>
 
     <section class="wrap section trust" id="privacy">
@@ -2005,13 +1899,12 @@
     </div>
   </footer>
 
-    <script src="annotation-toolbar-data.js?v=compact-toolbar"></script>
+  <script src="annotation-toolbar-data.js?v=annotation-menu"></script>
   <script>
     const copy = {
       en: {
-        moreTools: "Explore the annotation toolbar",
-        annotationInstructions: "Select a control to see what it does. On a small screen, swipe across the toolbar to reach the other controls.",
-        annotationAlt: "Pinaura’s compact annotation toolbar",
+        annotationTitle: "All tools",
+        annotationInstructions: "Hover, tap, or focus a tool to see what it does.",
         pageTitle: "Pinaura - The most practical capture tool.",
         navPin: "Pin", navFeatures: "Features", navPrivacy: "Privacy", navSupport: "Support", navFaq: "FAQ", navPricing: "Pricing",
         copyright: "© 2026 Pinaura. All rights reserved.",
@@ -2041,7 +1934,7 @@
         privacyTitle: "Local-only privacy.", privacyCopy1: "Screenshots, recordings, OCR text, thumbnails, and metadata stay on your computer so the library can search and display captures.",
         privacyCopy2: "Content leaves your computer only when you choose to copy, export, open, or share it with another app or service.",
         privacyLink: "Privacy policy",
-        recordingTitle: "Record and edit on Windows", recordingCopy: "Record a region, window, or screen with optional system audio, microphone, and camera. Pause or retake from the recording bar, then open the saved clip in the editor to trim it or combine it with other clips.", annotationExplorerTitle: "Annotate a pinned screenshot",
+        recordingTitle: "Record and edit on Windows", recordingCopy: "Record a region, window, or screen with optional system audio, microphone, and camera. Pause or retake from the recording bar, then open the saved clip in the editor to trim it or combine it with other clips.",
 
         faqTitle: "Frequently asked questions.", faqIntro: "A few useful things to know before making Pinaura part of your workflow.",
         faqDifferentQ: "How is Pinaura different from other screenshot tools?", faqDifferentA: "Most screenshot tools make you juggle windows or open a clunky editor just to mark something up before sharing it. Pinaura puts each new screenshot in a lightweight floating window above your work, so you can annotate, compare, copy, or share it immediately without losing context.",
@@ -2054,9 +1947,8 @@
         enterpriseTitle: "For enterprise and teams", enterpriseCopy: "Need deployment details, procurement help, privacy review, or team rollout support? Contact us and we will help you evaluate Pinaura.", enterpriseCta: "Contact us",
       },
       fr: {
-        moreTools: "Explorez la barre d’annotation",
-        annotationInstructions: "Sélectionnez une commande pour découvrir sa fonction. Sur un petit écran, faites défiler la barre horizontalement pour accéder aux autres commandes.",
-        annotationAlt: "Barre d’annotation compacte de Pinaura",
+        annotationTitle: "Tous les outils",
+        annotationInstructions: "Survolez un outil, touchez-le ou sélectionnez-le au clavier pour découvrir sa fonction.",
         pageTitle: "Pinaura - L'outil de capture le plus pratique",
         navPin: "Épingler", navFeatures: "Fonctions", navPrivacy: "Confidentialité", navSupport: "Soutien", navFaq: "FAQ", navPricing: "Prix",
         copyright: "© 2026 Pinaura. Tous droits réservés.",
@@ -2086,7 +1978,7 @@
         privacyTitle: "Confidentialité locale.", privacyCopy1: "Les captures, enregistrements, texte OCR, miniatures et métadonnées restent sur votre ordinateur pour que la bibliothèque puisse les afficher et les rechercher.",
         privacyCopy2: "Le contenu quitte votre ordinateur seulement lorsque vous choisissez de le copier, l'exporter, l'ouvrir ou le partager avec une autre application ou un autre service.",
         privacyLink: "Politique de confidentialité",
-        recordingTitle: "Enregistrez et montez vos vidéos sur Windows", recordingCopy: "Enregistrez une région, une fenêtre ou un écran avec le son du système, le micro et la caméra selon vos besoins. Mettez en pause ou recommencez depuis la barre d’enregistrement, puis ouvrez la vidéo dans l’éditeur pour la raccourcir ou l’assembler avec d’autres clips.", annotationExplorerTitle: "Annotez une capture épinglée",
+        recordingTitle: "Enregistrez et montez vos vidéos sur Windows", recordingCopy: "Enregistrez une région, une fenêtre ou un écran avec le son du système, le micro et la caméra selon vos besoins. Mettez en pause ou recommencez depuis la barre d'enregistrement, puis ouvrez la vidéo dans l'éditeur pour la raccourcir ou l'assembler avec d'autres clips.",
 
         faqTitle: "Questions fréquentes.", faqIntro: "Quelques réponses utiles avant d'intégrer Pinaura à votre façon de travailler.",
         faqDifferentQ: "Qu'est-ce qui distingue Pinaura des autres outils de capture d'écran ?", faqDifferentA: "La plupart des outils de capture vous obligent à jongler entre plusieurs fenêtres ou à ouvrir un éditeur lourd simplement pour annoter une image avant de la partager. Pinaura affiche chaque nouvelle capture dans une fenêtre flottante légère au-dessus de votre travail : vous pouvez l'annoter, la comparer, la copier ou la partager immédiatement, sans perdre le fil.",
@@ -2119,9 +2011,7 @@
     "annotate": {
       "name": "Annotate",
       "title": "Show exactly what you mean.",
-      "copy": "Highlight, draw, or frame details on the compact toolbar. Open All tools for arrows, notes, redaction, and more.",
-      "alt": "A pinned checklist with its launch date highlighted and the compact annotation toolbar underneath",
-      "image": "assets/card-annotate.webp?v=compact-toolbar"
+      "copy": "Draw, add notes, or redact details directly on a pinned screenshot."
     },
     "ocr": {
       "name": "Text & tables",
@@ -2156,9 +2046,7 @@
     "annotate": {
       "name": "Annoter",
       "title": "Attirez l’attention sur le bon détail.",
-      "copy": "Surlignez, dessinez ou encadrez un détail depuis la barre compacte. Ouvrez Tous les outils pour ajouter des flèches, des notes ou masquer une zone.",
-      "alt": "Une liste épinglée avec sa date de lancement surlignée et la barre d’annotation compacte en dessous",
-      "image": "assets/card-annotate.webp?v=compact-toolbar"
+      "copy": "Dessinez, ajoutez des notes ou masquez des détails directement sur une capture épinglée."
     },
     "ocr": {
       "name": "Texte et tableaux",
@@ -2216,9 +2104,6 @@
       try { localStorage.setItem("pinaura-language", lang); } catch (_) {}
       syncToolExplorer();
       document.querySelector(".tool-list").setAttribute("aria-label", lang === "fr" ? "Outils de Pinaura" : "Pinaura tools");
-      document.querySelectorAll("[data-i18n-alt]").forEach((image) => {
-        image.alt = copy[lang][image.dataset.i18nAlt];
-      });
     }
 
     document.querySelectorAll(".lang button").forEach((button) => {
@@ -2232,7 +2117,8 @@
     const toolPreview = document.getElementById("tool-preview-dialog");
     const toolPreviewImage = document.getElementById("tool-preview-large");
     const toolPreviewTitle = document.getElementById("tool-preview-title");
-    const annotationLink = document.getElementById("tool-annotation-link");
+    const toolShot = document.getElementById("tool-shot");
+    const annotationExplorer = document.getElementById("annotation-toolbar");
 
     document.getElementById("tool-enlarge").addEventListener("click", () => {
       toolPreviewImage.loading = "eager";
@@ -2241,10 +2127,6 @@
       toolPreviewTitle.textContent = toolDetails[currentLang][currentTool].title;
       toolPreview.querySelector(".tool-preview-image").scrollLeft = 0;
       toolPreview.showModal();
-    });
-
-    annotationLink.addEventListener("click", () => {
-      document.getElementById("annotation-toolbar").open = true;
     });
 
     function syncToolExplorer() {
@@ -2260,9 +2142,13 @@
       });
       document.getElementById("tool-title").textContent = current.title;
       document.getElementById("tool-copy").textContent = current.copy;
-      toolImage.src = current.image;
-      toolImage.alt = current.alt;
-      annotationLink.hidden = currentTool !== "annotate";
+      const showingAnnotations = currentTool === "annotate";
+      annotationExplorer.hidden = !showingAnnotations;
+      toolShot.hidden = showingAnnotations;
+      if (!showingAnnotations) {
+        toolImage.src = current.image;
+        toolImage.alt = current.alt;
+      }
     }
 
     toolTabs.forEach((button) => {
@@ -2297,6 +2183,6 @@
     } catch (_) {}
     setLang(initialLang);
   </script>
-  <script src="site.js?v=compact-toolbar"></script>
+  <script src="site.js?v=annotation-menu"></script>
 </body>
 </html>

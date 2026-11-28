@@ -105,78 +105,95 @@ document.querySelectorAll('img').forEach(image => {
   if (!image.closest('.nav')) { image.loading = 'lazy'; image.decoding = 'async'; }
 });
 
-// The clickable bounds come from the same Qt render as the pictured toolbar.
+// Menu groups, labels, and glyphs are exported from the Windows app.
 const annotationDescriptions = {
-  copy: ["Copy", "Copy the screenshot with its annotations. Drag from Copy to share it with another app.", "Copier", "Copiez la capture avec ses annotations. Faites-la glisser depuis Copier pour la partager dans une autre application."],
-  lock: ["Lock", "Keep the pinned screenshot from moving.", "Verrouiller", "Empêchez la capture épinglée de se déplacer."],
-  normal: ["Select", "Select an annotation to adjust it, or move the unlocked screenshot.", "Sélectionner", "Sélectionnez une annotation pour l’ajuster ou déplacez la capture déverrouillée."],
-  clear_annotations: ["Clear annotations", "Remove all markup from the screenshot.", "Effacer les annotations", "Supprimez toutes les annotations de la capture."],
-  highlight: ["Highlighter", "Emphasize text or figures while keeping them readable.", "Surligneur", "Faites ressortir le texte ou les chiffres tout en les gardant lisibles."],
-  draw: ["Pen", "Draw freehand on the screenshot.", "Crayon", "Dessinez à main levée sur la capture."],
-  rectangle: ["Rectangle", "Draw a box around a detail.", "Rectangle", "Encadrez un détail."],
-  toolOptions: ["Tool options", "Set the color and size of the selected tool.", "Options de l’outil", "Réglez la couleur et la taille de l’outil sélectionné."],
-  allTools: ["All tools", "Open more annotation tools or customize which ones appear on the toolbar.", "Tous les outils", "Accédez aux autres outils d’annotation ou choisissez ceux à afficher dans la barre."],
-  done: ["Done", "Close the annotation controls and return to the pinned screenshot.", "Terminé", "Fermez les commandes d’annotation et revenez à la capture épinglée."],
+  normal: ["Select an annotation to adjust it, or move the unlocked screenshot.", "Sélectionnez une annotation pour l’ajuster ou déplacez la capture déverrouillée."],
+  draw: ["Draw freehand on the screenshot.", "Dessinez à main levée sur la capture."],
+  highlight: ["Emphasize text or figures while keeping them readable.", "Faites ressortir le texte ou les chiffres tout en les gardant lisibles."],
+  erase: ["Remove individual annotations from the screenshot.", "Effacez les annotations une à la fois."],
+  line: ["Draw a straight line to underline or connect details.", "Tracez une ligne droite pour souligner ou relier des détails."],
+  arrow: ["Point to a specific detail on the screenshot.", "Pointez un détail précis de la capture."],
+  rectangle: ["Draw a box around a detail.", "Encadrez un détail avec un rectangle."],
+  ellipse: ["Circle a detail with an oval.", "Entourez un détail avec une forme ovale."],
+  text: ["Add a text label directly to the screenshot.", "Ajoutez du texte directement sur la capture."],
+  callout: ["Add a note in a speech bubble.", "Ajoutez une note dans une bulle."],
+  number: ["Mark the order of steps with numbered labels.", "Indiquez l’ordre des étapes avec des repères numérotés."],
+  crop: ["Trim the screenshot to the area you want to keep.", "Rognez la capture pour conserver la zone voulue."],
+  stitch: ["Cut out an unwanted band and join the remaining parts.", "Retirez une bande superflue et raccordez les parties restantes."],
+  retake_larger: ["Adjust the capture area and take a new screenshot.", "Ajustez la zone de capture et prenez une nouvelle capture d’écran."],
+  quick_ocr: ["Recognize and copy text from the screenshot.", "Reconnaissez et copiez le texte de la capture."],
+  edit_screenshot_text: ["Replace text in a selected area of the screenshot.", "Remplacez le texte dans une zone de la capture."],
+  simplify_screenshot: ["Cover distracting details with simple blocks.", "Masquez les détails superflus avec des blocs."],
+  blur: ["Pixelate an area or cover it with a solid redaction.", "Pixellisez une zone ou masquez-la avec un aplat."],
+  eyedropper: ["Sample a color from the screenshot for your annotations.", "Prélevez une couleur de la capture pour vos annotations."],
+  customize: ["Choose which tools appear on the compact annotation toolbar.", "Choisissez les outils à afficher dans la barre d’annotation compacte."],
+  lock: ["Keep the pinned screenshot from moving.", "Empêchez la capture épinglée de se déplacer."],
+  clear_annotations: ["Remove all annotations from the screenshot.", "Supprimez toutes les annotations de la capture."],
 };
 
-const annotationPreviews = {
-  toolOptions: ["annotation-tool-options.webp", 233, 71, "Pen color swatches and size slider", "Couleurs et curseur de taille du crayon"],
-  allTools: ["annotation-all-tools.webp", 732, 492, "All tools menu with the pen’s color and size controls expanded", "Menu Tous les outils avec les réglages de couleur et de taille du crayon ouverts"],
-};
-
-const annotationTarget = document.querySelector(".annotation-bar-target");
-if (annotationTarget && typeof annotationToolbar !== "undefined") {
+const annotationTarget = document.getElementById("annotation-menu");
+if (annotationTarget && typeof annotationMenu !== "undefined") {
   const annotationName = document.getElementById("annotation-name");
   const annotationDescription = document.getElementById("annotation-description");
-  const annotationPreview = document.getElementById("annotation-detail-shot");
-  const previewImage = annotationPreview.querySelector("img");
-  previewImage.loading = "eager";
-  let activeAnnotation = "draw";
-  const {width, height, bounds} = annotationToolbar;
-  const {style} = annotationTarget;
-  style.aspectRatio = `${width} / ${height}`;
-  const annotationButtons = new Map();
-  for (const [key, [x, y, w, h]] of Object.entries(bounds)) {
-    if (!annotationDescriptions[key]) continue;
+  const labels = [];
+  let active = null;
+
+  function createTool(tool) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "annotation-hotspot";
-    Object.assign(button.style, {
-      left: `${x / width * 100}%`, top: `${y / height * 100}%`,
-      width: `${w / width * 100}%`, height: `${h / height * 100}%`,
-    });
+    button.className = "annotation-tool";
+    button.setAttribute("aria-pressed", "false");
+    const icon = document.createElement("span");
+    icon.className = "annotation-tool-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.style.backgroundPositionX = `${-22 * tool.icon}px`;
+    const label = document.createElement("span");
+    labels.push([label, tool.label]);
+    button.append(icon, label);
     const select = () => {
-      if (activeAnnotation === key) return;
-      activeAnnotation = key;
-      syncAnnotationTools();
+      if (active?.button === button) return;
+      active?.button.setAttribute("aria-pressed", "false");
+      active = { tool, button };
+      button.setAttribute("aria-pressed", "true");
+      showAnnotationDescription();
     };
-    button.addEventListener("pointerenter", select);
+    button.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch") select();
+    });
     button.addEventListener("focus", select);
     button.addEventListener("click", select);
-    annotationTarget.append(button);
-    annotationButtons.set(key, button);
+    if (tool.key === "draw") select();
+    return button;
   }
 
+  function showAnnotationDescription() {
+    annotationName.textContent = active.tool.label[currentLang];
+    annotationDescription.textContent = annotationDescriptions[active.tool.key][currentLang === "fr" ? 1 : 0];
+  }
+
+  const columns = document.createElement("div");
+  columns.className = "annotation-columns";
+  for (const groups of annotationMenu.columns) {
+    const column = document.createElement("div");
+    column.className = "annotation-column";
+    for (const group of groups) {
+      const section = document.createElement("div");
+      section.className = "annotation-group";
+      const heading = document.createElement("h5");
+      labels.push([heading, group.label]);
+      section.append(heading, ...group.tools.map(createTool));
+      column.append(section);
+    }
+    columns.append(column);
+  }
+  const actions = document.createElement("div");
+  actions.className = "annotation-menu-actions";
+  actions.append(...annotationMenu.actions.map(createTool));
+  annotationTarget.append(columns, actions);
+
   function syncAnnotationTools() {
-    const offset = currentLang === "fr" ? 2 : 0;
-    for (const [key, button] of annotationButtons) {
-      button.setAttribute("aria-label", annotationDescriptions[key][offset]);
-      button.setAttribute("aria-pressed", String(key === activeAnnotation));
-    }
-    const selected = annotationDescriptions[activeAnnotation];
-    annotationName.textContent = selected[offset];
-    annotationDescription.textContent = selected[offset + 1];
-    const preview = annotationPreviews[activeAnnotation];
-    annotationPreview.hidden = !preview;
-    if (preview) {
-      const [file, width, height, english, french] = preview;
-      const source = `assets/${file}`;
-      if (previewImage.getAttribute("src") !== source) previewImage.src = source;
-      previewImage.width = width;
-      previewImage.height = height;
-      previewImage.alt = currentLang === "fr" ? french : english;
-      previewImage.toggleAttribute("data-wide", activeAnnotation === "allTools");
-    }
+    for (const [node, label] of labels) node.textContent = label[currentLang];
+    showAnnotationDescription();
   }
 
   document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", syncAnnotationTools));

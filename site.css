@@ -43,10 +43,87 @@ body{background:radial-gradient(ellipse at 50% 20%,#152d51 0,transparent 39%),va
 .recording-copy p{font-size:16px;line-height:1.7}
 .recording-showcase{margin-top:40px;border:0;border-radius:0;border-top:1px solid var(--border);background:transparent;box-shadow:none;padding:42px 0}
 .recording-shot{background:#111c2a;border:1px solid var(--border);border-radius:10px;overflow:hidden}
-.more-tools{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:10px}
-.more-tools>summary{padding:24px 4px;cursor:pointer;font-size:16px;color:#bfd4f2;font-weight:550}
-.more-tools[open]>summary{border-bottom:1px solid var(--border)}
-.annotation-explorer{margin-top:28px}
+.annotation-explorer h4{margin:0;font-size:18px;line-height:1.4}
+#annotation-instructions{margin:4px 0 14px;color:var(--muted);font-size:14px}
+.annotation-demo{
+  display:grid;
+  grid-template-columns:minmax(0,760px) minmax(0,200px);
+  gap:16px;
+  align-items:start;
+}
+.annotation-menu{
+  grid-column:1;
+  grid-row:1;
+  padding:12px;
+  border:1px solid #455363;
+  border-radius:10px;
+  background:#171d23;
+}
+.annotation-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.annotation-column{min-width:0;padding-inline:8px}
+.annotation-column + .annotation-column{border-inline-start:1px solid #455363}
+.annotation-group + .annotation-group{margin-top:8px}
+.annotation-group h5{margin:4px 8px 2px;color:#eef4fa;font-size:15px}
+.annotation-tool{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  width:100%;
+  min-height:38px;
+  padding:6px 8px;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:#eef4fa;
+  cursor:pointer;
+  text-align:start;
+  font:400 14px/1.3 var(--font);
+}
+.annotation-tool-icon{
+  flex:none;
+  width:22px;
+  height:22px;
+  background:url("assets/annotation-menu-icons.png?v=annotation-menu") no-repeat;
+  background-size:auto 100%;
+}
+.annotation-tool[aria-pressed="true"]{background:#273f63}
+.annotation-tool:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.annotation-menu-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:2px;
+  margin-top:10px;
+  padding-top:8px;
+  border-top:1px solid #455363;
+}
+.annotation-menu-actions .annotation-tool{width:auto;max-width:100%}
+.annotation-menu-actions .annotation-tool:first-child{margin-inline-end:auto}
+.annotation-description{
+  grid-column:2;
+  grid-row:1;
+  position:sticky;
+  top:12px;
+  padding:12px 14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface-2);
+  font-size:14px;
+  line-height:1.5;
+}
+.annotation-description strong{font-size:15px}
+.annotation-description p{margin:4px 0 0;color:var(--muted)}
+@media(max-width:1000px){
+  .annotation-demo{display:block}
+  .annotation-description{z-index:1;min-height:85px;margin-bottom:10px;top:0}
+  .annotation-tool{scroll-margin-top:116px}
+}
+@media(max-width:620px){
+  .annotation-columns{grid-template-columns:minmax(0,1fr)}
+  .annotation-column{padding-inline:0}
+  .annotation-column + .annotation-column{margin-top:10px;padding-top:8px;border-inline-start:0;border-top:1px solid #455363}
+  .annotation-tool{min-height:44px}
+  .annotation-menu-actions .annotation-tool:first-child{flex-basis:100%;margin-inline-end:0}
+}
 .trust{padding-top:12px;gap:32px}
 .trust-card,.trust-card.dark{background:#131e2d;border:1px solid var(--border);border-radius:12px;padding:32px;box-shadow:none;color:var(--ink)}
 .trust-card h2{font-size:29px}
